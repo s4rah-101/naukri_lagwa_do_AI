@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "ignoreRegExpList": ["/\"[^\"\\n]*\"/g", "/'[^'\\n]{12,}'/g", "/`[^`]*`/g"],
+  "ignorePaths": ["**/node_modules/**", "**/venv/**", "**/data/**", "**/package-lock.json"],
+  "words": [
+    "naukri", "lagwa", "pakki", "mithai", "jayega", "thoda", "phir", "mehnat", "ghiso", "abhi", "nahi", "kaam",
+    "neeche", "diye", "sakta", "bhaiya", "didi", "mummy", "beta", "chai", "jugaad", "desi", "hinglish", "kaun",
+    "banega", "pati", "acha", "accha", "kya", "hai", "hoon", "karo", "karte", "bhai", "yaar", "chalo", "bas",
+    "toh", "aur", "nahin", "bilkul", "sharma", "lakh", "lakhs", "crore", "lpa", "ctc", "nptel", "instahyre",
+    "cutshort", "wellfound", "infosys", "infy", "nlth", "hcltech", "mahindra", "capgemini", "gurugram",
+    "bengaluru", "striver", "neetcode", "codechef", "pinecone", "faiss", "embedder", "vectorizer", "ngram",
+    "toarray", "hnsw", "metadatas", "pdfplumber", "fitz", "pymupdf", "langgraph", "langchain", "genai",
+    "chromadb", "optimised", "analysed", "recharts", "lucide", "sonner", "oxlint", "minilm", "nqt", "hire-pati", "cands", "vecs", "linalg", "MERN", "behavioural", "personalised", "normalised", "canonicalise",
+    "gsap", "toran", "diya", "diyas", "chakri", "mandala", "jaali", "rangoli", "kesar", "haldi", "mehendi", "sindoor",
+    "chandan", "tiranga", "jharokha", "patang", "manja", "phuljhadi", "pushp", "varsha", "sathi", "topbar", "yatra",
+    "deva", "pakdo", "baaki", "sambhal", "lenge", "dekho", "kaise", "karta", "unlayered", "prioritised", "reranker",
+    "ramesh", "tiro", "neel", "belan", "saree", "pallu", "bindi", "analyse", "analysed", "practise", "neighbour", "neighbourhood", "talker", "mehnat"
+  ]
+}

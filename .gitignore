@@ -19,3 +19,5 @@ build/
 # IDE
 .vscode/
 .idea/
+# Local data (JSON store, Chroma index)
+backend/data/

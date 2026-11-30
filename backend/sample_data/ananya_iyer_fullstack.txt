@@ -1,0 +1,33 @@
+Ananya Iyer
+Bengaluru, India | ananya.iyer@example.com | +91 98450 12345
+linkedin.com/in/ananya-iyer-dev | github.com/ananyaiyer
+
+SUMMARY
+Full Stack Developer with 2 years of experience building React and Node.js products for fintech. Shipped a UPI merchant dashboard used by 40K+ merchants.
+
+EXPERIENCE
+Software Engineer | a Bengaluru fintech startup | Jul 2023 - Present
+• Built a UPI merchant dashboard in React, TypeScript and Redux used by 40K+ merchants, cutting support tickets by 28%
+• Reduced checkout API p95 latency by 42% (520ms to 300ms) by adding Redis caching and MongoDB indexes
+• Designed REST APIs in Node.js and Express for settlement reports, processing 1.2M transactions/day
+• Automated deployments with Docker and GitHub Actions, reducing release time from 3 hours to 20 minutes
+• Mentored 2 interns on React testing with Jest, raising coverage from 35% to 78%
+
+Software Engineering Intern | an e-commerce unicorn | Jan 2023 - Jun 2023
+• Implemented a search autocomplete feature in React that increased search-to-cart conversion by 9%
+
+PROJECTS
+• MessMate: hostel mess feedback app (React, Node.js, MongoDB) adopted by 1,200 students across 3 hostels
+• Built a Chrome extension for tracking LeetCode streaks with 500+ weekly active users
+
+SKILLS
+Languages: JavaScript, TypeScript, Python, SQL
+Frameworks: React, Next.js, Node.js, Express, Redux, Tailwind CSS
+Databases: MongoDB, PostgreSQL, Redis
+Tools: Git, Docker, AWS (EC2, S3), CI/CD, Jest
+
+EDUCATION
+B.Tech, Computer Science and Engineering, PES University, Bengaluru | 2023 | CGPA 8.6
+
+ACHIEVEMENTS
+• Finalist, Smart India Hackathon 2022; 450+ problems solved on LeetCode (contest rating 1850)

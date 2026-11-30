@@ -1,0 +1,5 @@
+Full Stack Developer (MERN) - PaisaPay (fictional fintech), Bengaluru
+We are hiring a Full Stack Developer with 1-3 years of experience to build our UPI merchant dashboard.
+Must have: strong JavaScript, React, Node.js, Express and MongoDB. Required: REST APIs, Git.
+Good to have: TypeScript, Redux, Docker, AWS, CI/CD, unit testing with Jest.
+You will own features end to end, work with product and design, and ship weekly.

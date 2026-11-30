@@ -1,0 +1,32 @@
+RAHUL GUPTA
+Email: rahulgupta2002@gmail.com
+Mobile: 9876543210
+
+CAREER OBJECTIVE
+To work in a challenging environment where I can use my skills and grow along with the organization. I am a hardworking, self-motivated team player and quick learner.
+
+EDUCATION
+B.Tech (Information Technology), Amity University, 2025, 7.4 CGPA
+Class XII, CBSE, 2021, 82%
+Class X, CBSE, 2019, 88%
+
+PROJECTS
+• Worked on a library management system using Java and MySQL for college project
+• Responsible for making the frontend of a weather app using HTML, CSS and JavaScript
+• Involved in a team project on movie recommendation using Python
+
+SKILLS
+C, C++, Java, Python, HTML, CSS, JavaScript, MySQL, MS Office
+
+HOBBIES
+Cricket, listening music, travelling
+
+PERSONAL DETAILS
+Father's Name: Mr. Suresh Gupta
+Date of Birth: 14/08/2003
+Gender: Male
+Marital Status: Single
+Nationality: Indian
+
+DECLARATION
+I hereby declare that all the information given above is true to the best of my knowledge.
