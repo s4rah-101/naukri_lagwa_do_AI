@@ -42,7 +42,7 @@ export default function Navbar() {
           {user ? (
             <Link
               to={HOME_BY_ROLE[user.role]}
-              className="px-6 py-3 rounded-xl shimmer bg-linear-to-r from-orange-500 to-orange-600 ring-1 ring-gold/40 text-white font-semibold shadow-lg shadow-orange-500/30"
+              className="px-6 py-3 rounded-xl shimmer bg-linear-to-r from-orange-500 to-orange-600 ring-1 ring-gold/40 text-paper font-semibold shadow-lg shadow-orange-500/30"
             >
               Open dashboard →
             </Link>
@@ -55,7 +55,7 @@ export default function Navbar() {
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }}>
                 <Link
                   to="/register"
-                  className="block px-6 py-3 rounded-xl shimmer bg-linear-to-r from-orange-500 to-orange-600 ring-1 ring-gold/40 text-white font-semibold shadow-lg shadow-orange-500/30"
+                  className="block px-6 py-3 rounded-xl shimmer bg-linear-to-r from-orange-500 to-orange-600 ring-1 ring-gold/40 text-paper font-semibold shadow-lg shadow-orange-500/30"
                 >
                   Get Started
                 </Link>
@@ -95,7 +95,7 @@ export default function Navbar() {
 
             <Link
               to={user ? HOME_BY_ROLE[user.role] : "/register"}
-              className="mt-4 bg-orange-500 rounded-xl py-3 text-center text-white font-semibold"
+              className="mt-4 bg-orange-500 rounded-xl py-3 text-center text-paper font-semibold"
             >
               {user ? "Dashboard" : "Get Started"}
             </Link>

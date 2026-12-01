@@ -6,6 +6,7 @@ from app.security import create_token, current_user, hash_password, verify_passw
 from app.services.demo_data import demo_user
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+PORTAL_NAMES = {"candidate": "Candidate", "recruiter": "Recruiter", "admin": "Placement Cell"}
 
 
 def _session(user: dict) -> dict:
@@ -30,6 +31,10 @@ async def login(body: LoginRequest):
     user = await db.users.find_one({"email": body.email})
     if not user or not verify_password(body.password, user.get("password_hash", "")):
         raise HTTPException(401, "Incorrect email or password.")
+    # admins (placement cell) may open any portal; everyone else must pick the portal their account belongs to
+    if body.role and body.role != user["role"] and user["role"] != "admin":
+        raise HTTPException(403, f"This is a {PORTAL_NAMES[user['role']]} account. "
+                                 f"Go back and choose {PORTAL_NAMES[user['role']]} to sign in.")
     return _session(user)
 
 

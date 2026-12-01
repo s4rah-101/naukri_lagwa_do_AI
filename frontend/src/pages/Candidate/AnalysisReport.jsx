@@ -6,6 +6,7 @@ import { Link, useParams } from "react-router-dom";
 import Confetti from "../../components/common/Confetti";
 import EmptyState from "../../components/common/EmptyState";
 import Spinner from "../../components/ui/Spinner";
+import { PERSONAS } from "../../constants/app";
 import { ROUTES } from "../../constants/routes";
 import { errorMessage } from "../../services/api";
 import { candidateApi } from "../../services/resume";
@@ -14,6 +15,7 @@ import AtsTab from "./report/AtsTab";
 import FixesTab from "./report/FixesTab";
 import InterviewTab from "./report/InterviewTab";
 import MockInterview from "./report/MockInterview";
+import PersonaTestTab from "./report/PersonaTestTab";
 import PlanTab from "./report/PlanTab";
 import ProjectsTab from "./report/ProjectsTab";
 import ReportHero from "./report/ReportHero";
@@ -21,6 +23,7 @@ import RoadmapTab from "./report/RoadmapTab";
 
 // `needs` hides tabs for reports saved before that agent existed
 const TABS = [
+  { id: "persona", label: "🎭 Character's test", needs: "persona_test" },
   { id: "plan", label: "✅ Action Plan", needs: "plan" },
   { id: "ats", label: "📊 ATS Report" },
   { id: "fixes", label: "🔧 Fixes" },
@@ -30,6 +33,11 @@ const TABS = [
   { id: "mock", label: "🎤 Mock Interview" },
   { id: "agents", label: "🤖 Agents & RAG" },
 ];
+
+function testLabel(personaId) {
+  const p = PERSONAS.find((x) => x.id === personaId) ?? PERSONAS[0];
+  return `${p.test.icon} ${p.test.name}`;
+}
 
 export default function AnalysisReport() {
   const { id } = useParams();
@@ -43,7 +51,7 @@ export default function AnalysisReport() {
       .get(id)
       .then((d) => {
         setData(d);
-        setTab(d.plan ? "plan" : "ats");
+        setTab(d.persona_test ? "persona" : d.plan ? "plan" : "ats");
       })
       .catch((err) => setError(errorMessage(err)));
   }, [id]);
@@ -89,7 +97,7 @@ export default function AnalysisReport() {
                   className="absolute inset-0 rounded-xl bg-linear-to-r from-orange-500 to-orange-600 shadow-lg shadow-orange-500/30 ring-1 ring-gold/40"
                 />
               )}
-              <span className="relative">{t.label}</span>
+              <span className="relative">{t.id === "persona" ? testLabel(data.persona_test.persona) : t.label}</span>
             </button>
           ))}
         </div>
@@ -104,6 +112,7 @@ export default function AnalysisReport() {
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.25 }}
       >
+        {tab === "persona" && <PersonaTestTab data={data} />}
         {tab === "plan" && <PlanTab data={data} />}
         {tab === "ats" && <AtsTab data={data} />}
         {tab === "projects" && <ProjectsTab data={data} />}

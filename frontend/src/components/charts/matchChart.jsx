@@ -24,7 +24,7 @@ export default function MatchChart({ candidates, nameOf }) {
           <CartesianGrid horizontal={false} stroke={CHART.grid} />
           <XAxis type="number" domain={[0, 100]} tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis type="category" dataKey="name" width={120} tick={{ fill: CHART.muted, fontSize: 12 }} axisLine={false} tickLine={false} />
-          <Tooltip cursor={{ fill: "rgba(255,255,255,0.03)" }} content={<ChartTooltip unit=" pts" />} />
+          <Tooltip cursor={{ fill: CHART.cursor }} content={<ChartTooltip unit=" pts" />} />
           <Legend verticalAlign="top" height={36} iconType="square" itemSorter={null} wrapperStyle={{ fontSize: 12, color: CHART.muted }} />
           {PARTS.map((p, i) => (
             <Bar

@@ -2,13 +2,28 @@ import { STATUS } from "./colors";
 
 export const APP_NAME = "Naukri Lagwa Do";
 
-// `hi` is a short Devanagari tag shown next to the English name
+// `hi` is a short Devanagari tag shown next to the English name.
+// `test` is the persona's own test (backend: services/persona_tests.py); each one judges the resume differently.
 export const PERSONAS = [
-  { id: "hr_didi", emoji: "👩‍💼", name: "HR Professional", hi: "दीदी", tagline: "Warm, sharp and straight to the point" },
-  { id: "mummy", emoji: "👩‍🍳", name: "Mom Mode", hi: "माँ", tagline: "Loving, dramatic, brutally honest" },
-  { id: "sharma_ji", emoji: "👨‍🦳", name: "Sharma Ji", hi: "शर्मा जी", tagline: "Compares you to his son. Helpfully." },
-  { id: "bhaiya", emoji: "😎", name: "Senior Mentor", hi: "भैया", tagline: "Relaxed, practical insider tips" },
+  {
+    id: "hr_didi", emoji: "👩‍💼", name: "HR Professional", hi: "दीदी", tagline: "Warm, sharp and straight to the point",
+    test: { icon: "⏱️", name: "The 7-second skim", what: "Would a recruiter shortlist you at a glance?" },
+  },
+  {
+    id: "mummy", emoji: "👩‍🍳", name: "Mom Mode", hi: "माँ", tagline: "Loving, dramatic, brutally honest",
+    test: { icon: "👨‍👩‍👧", name: "The relatives test", what: "Anything to brag about? Is the resume clean?" },
+  },
+  {
+    id: "sharma_ji", emoji: "👨‍🦳", name: "Sharma Ji", hi: "शर्मा जी", tagline: "Compares you to his son. Helpfully.",
+    test: { icon: "🥊", name: "The comparison test", what: "You vs his son, category by category" },
+  },
+  {
+    id: "bhaiya", emoji: "😎", name: "Senior Mentor", hi: "भैया", tagline: "Relaxed, practical insider tips",
+    test: { icon: "🤝", name: "The referral test", what: "Would he forward you to his manager?" },
+  },
 ];
+
+export const TEST_TONE = { good: STATUS.good, warn: STATUS.warning, bad: STATUS.critical };
 
 export const INTERVIEWERS = [
   { id: "hr_uncle", emoji: "🧓", name: "HR Manager", tagline: "Mass recruiter. Notice period, CTC, relocation." },
@@ -38,14 +53,14 @@ export const RECRUITER_LOADING_LINES = [
 // verdict tiers come from the backend ATS scorer
 export const TIERS = {
   pakki: { color: STATUS.good, label: "Interview-ready", icon: "🎉" },
-  shortlist: { color: "#4fb0a5", label: "Shortlist-ready", icon: "👍" },
+  shortlist: { color: STATUS.info, label: "Shortlist-ready", icon: "👍" },
   mehnat: { color: STATUS.warning, label: "Needs polish", icon: "💪" },
   danger: { color: STATUS.critical, label: "Needs work", icon: "🛠️" },
 };
 
 export const RECOMMENDATION = {
   "Strong Hire": { color: STATUS.good, icon: "🔥" },
-  Hire: { color: "#4fb0a5", icon: "✅" },
+  Hire: { color: STATUS.info, icon: "✅" },
   Maybe: { color: STATUS.warning, icon: "🤔" },
   "No Hire": { color: STATUS.critical, icon: "✋" },
 };
@@ -53,7 +68,7 @@ export const RECOMMENDATION = {
 export const SEVERITY = {
   high: { color: STATUS.critical, label: "High" },
   medium: { color: STATUS.warning, label: "Medium" },
-  low: { color: "#8a8474", label: "Low" },
+  low: { color: STATUS.neutral, label: "Low" },
 };
 
 export const CANDIDATE_STATUS = {
@@ -65,7 +80,7 @@ export const CANDIDATE_STATUS = {
 
 export function scoreColor(score) {
   if (score >= 85) return STATUS.good;
-  if (score >= 70) return "#4fb0a5";
+  if (score >= 70) return STATUS.info;
   if (score >= 50) return STATUS.warning;
   return STATUS.critical;
 }

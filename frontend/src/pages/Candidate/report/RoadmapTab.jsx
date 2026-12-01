@@ -49,7 +49,7 @@ export default function RoadmapTab({ data }) {
               transition={{ delay: i * 0.1 }}
               className="relative"
             >
-              <span className="absolute -left-[37px] flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">
+              <span className="absolute -left-[37px] flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-paper">
                 {i + 1}
               </span>
               <p className="text-xs font-semibold uppercase tracking-wider text-orange-300">{m.phase}</p>

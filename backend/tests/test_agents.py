@@ -9,6 +9,7 @@ from app.config import settings
 settings.google_api_key = ""  # force the deterministic engines so tests are reproducible and free
 
 from app.agents import ats_agent, coordinator, project_agent, review_agent  # noqa: E402
+from app.services import persona_tests  # noqa: E402
 from app.services.ats_service import score_resume  # noqa: E402
 from app.services.resume_parser import heuristic_profile as parse_resume  # noqa: E402
 
@@ -141,6 +142,64 @@ class ProjectAgentTest(unittest.TestCase):
         self.assertEqual([p.title for p in plan.projects], ["Kirana App"])
         self.assertEqual([c["tool"] for c in calls], ["get_role_requirements", "search_career_knowledge"])
         self.assertTrue(sources)
+
+
+class PersonaTest(unittest.TestCase):
+    """Each character must run a different test, not just speak in a different voice."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.profile = parse_resume(FRESHER)
+        cls.ats = score_resume(FRESHER, cls.profile)
+        cls.tests = {p: persona_tests.run(p, FRESHER, cls.profile, cls.ats) for p in ("hr_didi", "mummy", "sharma_ji", "bhaiya")}
+
+    def test_every_persona_runs_its_own_kind_of_test(self):
+        kinds = {p: t["kind"] for p, t in self.tests.items()}
+        self.assertEqual(kinds, {"hr_didi": "skim", "mummy": "relatives", "sharma_ji": "comparison", "bhaiya": "referral"})
+        self.assertEqual(len({t["title"] for t in self.tests.values()}), 4)
+
+    def test_scores_are_bounded_and_verdicts_present(self):
+        for t in self.tests.values():
+            self.assertTrue(0 <= t["score"] <= 100)
+            self.assertIn(t["verdict"]["tone"], {"good", "warn", "bad"})
+
+    def test_checks_differ_between_personas(self):
+        labels = [frozenset(c["label"] for c in t["checks"]) for p, t in self.tests.items() if p != "sharma_ji"]
+        self.assertEqual(len(set(labels)), 3)
+        self.assertTrue(all(r["winner"] in {"you", "son", "tie"} for r in self.tests["sharma_ji"]["rows"]))
+
+    def test_referral_hacks_follow_failed_checks(self):
+        t = self.tests["bhaiya"]
+        failed = [c for c in t["checks"] if not c["passed"]]
+        self.assertEqual(len(t["hacks"]), min(4, len(failed)))
+
+    def test_brag_list_only_holds_quantified_lines(self):
+        from app.services.ats_service import METRIC_RX
+        self.assertTrue(all(METRIC_RX.search(b) for b in self.tests["mummy"]["brag"]))
+
+    def test_comparison_uses_the_benchmark(self):
+        easy = persona_tests.run("sharma_ji", FRESHER, self.profile, self.ats, benchmark=0)
+        self.assertEqual(easy["rows"][0]["winner"], "you")
+
+    def test_deployed_link_is_not_confused_with_github(self):
+        def live(text):
+            checks = persona_tests.referral_test(text, self.profile, self.ats)["checks"]
+            return next(c["passed"] for c in checks if c["label"] == "Live demo link")
+
+        repo = "Code: https://github.com/rahul/kirana-app\nhttps://linkedin.com/in/rahul"
+        self.assertFalse(live(repo))
+        self.assertTrue(live(repo + "\nDemo: https://kirana.vercel.app"))
+
+    def test_fallback_coach_orders_weaknesses_by_persona_focus(self):
+        first = {}
+        for p in ("hr_didi", "bhaiya"):
+            fb, _ = asyncio.run(ats_agent.coach(FRESHER, self.profile, self.ats, p, "", ""))
+            first[p] = fb["weaknesses"]
+        self.assertNotEqual(first["hr_didi"], first["bhaiya"])
+
+    def test_pipeline_stores_persona_test(self):
+        result = asyncio.run(coordinator.analyze_candidate(FRESHER, "", "", "bhaiya"))
+        self.assertEqual(result["persona_test"]["kind"], "referral")
 
 
 if __name__ == "__main__":

@@ -39,7 +39,7 @@ export default function HrPro({ size = 160, variant = "full", talking = false, g
         {/* tablet held in the left arm */}
         <path d="M56 160 Q46 180 70 192" fill="none" stroke={BLAZER} strokeWidth="15" strokeLinecap="round" />
         <rect x="58" y="170" width="38" height="28" rx="3" fill="#1e2335" stroke="#cfc7b8" strokeWidth="1.5" transform="rotate(-8 77 184)" />
-        <path d="M64 178 h22 M64 184 h16 M64 190 h20" stroke="#4fb0a5" strokeWidth="2" strokeLinecap="round" transform="rotate(-8 77 184)" />
+        <path d="M64 178 h22 M64 184 h16 M64 190 h20" stroke="#4aa89c" strokeWidth="2" strokeLinecap="round" transform="rotate(-8 77 184)" />
         <circle cx="74" cy="194" r="7.5" fill={SKIN} />
 
         {/* pen hand taps */}

@@ -4,7 +4,7 @@ import SharmaSon from "../../../components/characters/SharmaSon";
 import Talker from "../../../components/characters/Talker";
 import { gsap, MOTION_OK, useGSAP } from "../../../components/desi/gsap";
 import { TrendingDown, TrendingUp } from "lucide-react";
-import Mandala from "../../../components/desi/Mandala";
+import Sunburst from "../../../components/bombay/Sunburst";
 import Badge from "../../../components/ui/Badge";
 import ProgressRing from "../../../components/ui/ProgressRIng";
 import { PERSONAS, TIERS } from "../../../constants/app";
@@ -22,7 +22,7 @@ export default function ReportHero({ data }) {
       <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full blur-[110px]" style={{ background: `${tier.color}33` }} />
       <div className="relative grid gap-8 lg:grid-cols-[auto_1fr_minmax(240px,320px)] lg:items-center">
         <div className="relative flex flex-col items-center gap-2">
-          <Mandala size={250} speed={2} className="absolute left-1/2 top-[75px] -translate-x-1/2 -translate-y-1/2 opacity-40" />
+          <Sunburst size={250} speed={2} className="absolute left-1/2 top-[75px] -translate-x-1/2 -translate-y-1/2 opacity-40" />
           <div className="relative">
             <ProgressRing value={ats.score} size={150} stroke={12} label="ATS score" />
           </div>
@@ -85,9 +85,9 @@ function SharmaJiMeter({ score, benchmark, gap, name }) {
       <p className="font-desi text-lg text-white">The Sharma Ji's son race 🏁</p>
       <p className="text-xs text-zinc-500">You vs the top 10% of resumes on the platform</p>
       <div ref={track} className="relative mt-4 space-y-2">
-        <div className="pointer-events-none absolute bottom-0 right-0 top-4 w-1 rounded bg-[repeating-linear-gradient(0deg,#f7f2e9_0_4px,#0f1525_4px_8px)] opacity-60" />
+        <div className="pointer-events-none absolute bottom-0 right-0 top-4 w-1 rounded bg-[repeating-linear-gradient(0deg,#1e1a17_0_4px,#f2c230_4px_8px)] opacity-60" />
         <Lane label="You" value={score}>
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-orange-500 to-orange-600 font-semibold text-white ring-2 ring-gold/50">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-orange-500 to-orange-600 font-semibold text-paper ring-2 ring-gold/50">
             {name?.[0] ?? "Y"}
           </div>
           {done && youWin && <Trophy />}

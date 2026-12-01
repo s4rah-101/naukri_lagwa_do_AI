@@ -38,7 +38,7 @@ function HBar({ data, dataKey, nameKey, name, unit = "", height }) {
         <BarChart data={data} layout="vertical" margin={{ left: 0, right: 44, top: 0, bottom: 0 }} barCategoryGap={6}>
           <XAxis type="number" hide />
           <YAxis type="category" dataKey={nameKey} width={150} tick={{ fill: CHART.muted, fontSize: 12 }} axisLine={false} tickLine={false} />
-          <Tooltip cursor={{ fill: "rgba(255,255,255,0.03)" }} content={<ChartTooltip unit={unit} />} />
+          <Tooltip cursor={{ fill: CHART.cursor }} content={<ChartTooltip unit={unit} />} />
           <Bar dataKey={dataKey} name={name} fill={CHART.single} radius={[0, 4, 4, 0]}>
             <LabelList dataKey={dataKey} position="right" fill={CHART.text} fontSize={11} formatter={(v) => `${v}${unit}`} />
           </Bar>
@@ -183,7 +183,7 @@ export default function PlacementCell() {
                     <CartesianGrid vertical={false} stroke={CHART.grid} />
                     <XAxis dataKey="bucket" {...axisProps} />
                     <YAxis allowDecimals={false} {...axisProps} />
-                    <Tooltip cursor={{ fill: "rgba(255,255,255,0.03)" }} content={<ChartTooltip />} />
+                    <Tooltip cursor={{ fill: CHART.cursor }} content={<ChartTooltip />} />
                     <Bar dataKey="count" name="Resumes" fill={CHART.single} radius={[4, 4, 0, 0]}>
                       <LabelList dataKey="count" position="top" fill={CHART.text} fontSize={11} />
                     </Bar>
@@ -216,7 +216,7 @@ export default function PlacementCell() {
                       <CartesianGrid horizontal={false} stroke={CHART.grid} />
                       <XAxis type="number" domain={[0, 100]} unit="%" {...axisProps} />
                       <YAxis type="category" dataKey="skill" width={130} tick={{ fill: CHART.muted, fontSize: 12 }} axisLine={false} tickLine={false} />
-                      <Tooltip cursor={{ fill: "rgba(255,255,255,0.03)" }} content={<ChartTooltip unit="%" />} />
+                      <Tooltip cursor={{ fill: CHART.cursor }} content={<ChartTooltip unit="%" />} />
                       <Legend verticalAlign="top" height={32} iconType="square" itemSorter={null} wrapperStyle={{ fontSize: 12 }} />
                       <Bar dataKey="demand" name="Demand (JDs)" fill={CHART.series[0]} radius={[0, 4, 4, 0]} />
                       <Bar dataKey="supply" name="Supply (resumes)" fill={CHART.series[1]} radius={[0, 4, 4, 0]} />

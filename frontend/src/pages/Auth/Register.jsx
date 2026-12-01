@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
@@ -17,6 +17,7 @@ const ROLES = [
 
 export default function Register() {
   const { register: signUp } = useAuth();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
   const {
     register,
@@ -24,7 +25,7 @@ export default function Register() {
     watch,
     setValue,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { role: "candidate" } });
+  } = useForm({ defaultValues: { role: ROLES.some((r) => r.id === params.get("as")) ? params.get("as") : "candidate" } });
   const role = watch("role");
 
   const onSubmit = async (data) => {
@@ -83,7 +84,7 @@ export default function Register() {
       <DemoLogins />
       <p className="mt-6 text-center text-sm text-zinc-400">
         Already have an account?{" "}
-        <Link to="/login" className="font-medium text-orange-400 hover:text-orange-300">
+        <Link to={`/login?as=${role}`} className="font-medium text-orange-400 hover:text-orange-300">
           Log in
         </Link>
       </p>

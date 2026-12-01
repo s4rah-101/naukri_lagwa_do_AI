@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from app.agents.llm import persona_prompt, structured
 from app.models.resume import Improvement, ResumeFeedback
 from app.services.ats_service import ACTION_VERBS, METRIC_RX, WEAK_PHRASES
+from app.services.persona_tests import focus_order
 
 SYSTEM = """You are the ATS Coach agent of 'Naukri Lagwa Do', an AI recruitment platform for India.
 {voice}
@@ -80,6 +81,14 @@ HEADLINES = {
 }
 
 
+LENS_INTRO = {
+    "hr_didi": "Read the way a recruiter skims: header, summary and keywords first.",
+    "mummy": "Checked for things worth bragging about and for cleanup chores.",
+    "sharma_ji": "Compared line by line with my son's resume.",
+    "bhaiya": "Read the way I would before referring someone: projects, GitHub and proof of work.",
+}
+
+
 def polish_bullet(bullet: str) -> str:
     """Heuristic rewrite: strong verb up front, weak phrase removed, metric placeholder appended."""
     text = bullet.strip().rstrip(".")
@@ -112,10 +121,18 @@ def _fallback(profile: dict, ats: dict, persona_key: str) -> ResumeFeedback:
     strengths = [label[k] for k, r in sorted(ratios.items(), key=lambda kv: -kv[1]) if r >= 0.7][:4]
     if ats["matched_keywords"]:
         strengths.append(f"Relevant skills: {', '.join(ats['matched_keywords'][:6])}")
-    weaknesses = [f"{i['label']}: {i['detail']}" for i in ats["issues"][:5]]
+    issues = focus_order(persona_key, ats["issues"])
+    weaknesses = [f"{i['label']}: {i['detail']}" for i in issues[:5]]
 
     candidates = [b for b in profile.get("experience_bullets", []) + profile.get("project_bullets", [])
                   if not METRIC_RX.search(b) or any(p in b.lower() for p in WEAK_PHRASES)]
+    # each persona rewrites the bullets it cares about first
+    if persona_key == "bhaiya":
+        candidates.sort(key=lambda b: b not in profile.get("project_bullets", []))
+    elif persona_key == "mummy":
+        candidates.sort(key=lambda b: not any(p in b.lower() for p in WEAK_PHRASES))
+    elif persona_key == "sharma_ji":
+        candidates.sort(key=lambda b: bool(METRIC_RX.search(b)))
     improvements = [
         Improvement(section="Experience" if b in profile.get("experience_bullets", []) else "Projects",
                     issue="No measurable impact" if not METRIC_RX.search(b) else "Weak phrasing",
@@ -129,6 +146,8 @@ def _fallback(profile: dict, ats: dict, persona_key: str) -> ResumeFeedback:
         improvements.append(Improvement(section="Skills", issue="Missing role keywords", before="",
                                         after="Add (only if true): " + ", ".join(ats["missing_keywords"][:6]),
                                         why="Recruiters search the ATS using these exact terms."))
+    if persona_key == "hr_didi":  # the skim is decided by the header, summary and keywords, so those go first
+        improvements.sort(key=lambda i: i.section not in {"Summary", "Skills"})
 
     weak = next((p for p in WEAK_PHRASES if p in " ".join(candidates).lower()), "no numbers")
     fill = {"score": ats["score"], "quantified": ats["stats"]["quantified_bullets"], "skills": ats["stats"]["skills_found"],
@@ -138,10 +157,11 @@ def _fallback(profile: dict, ats: dict, persona_key: str) -> ResumeFeedback:
 
     return ResumeFeedback(
         headline=HEADLINES.get(persona_key, HEADLINES["hr_didi"])[tier],
-        summary=(f"ATS score {ats['score']}/100 for a {ats['target_role']} profile. "
+        summary=(f"{LENS_INTRO.get(persona_key, LENS_INTRO['hr_didi'])} "
+                 f"ATS score {ats['score']}/100 for a {ats['target_role']} profile, "
                  f"{ats['stats']['skills_found']} skills detected, {ats['stats']['quantified_bullets']} of "
                  f"{ats['stats']['bullets']} bullets quantified. Biggest lever: "
-                 f"{ats['issues'][0]['label'].lower() if ats['issues'] else 'tailoring to each JD'}."),
+                 f"{issues[0]['label'].lower() if issues else 'tailoring to each JD'}."),
         strengths=strengths or ["Resume has a parseable structure"],
         weaknesses=weaknesses or ["No major red flags. Tailor keywords per job description."],
         improvements=improvements,

@@ -23,6 +23,7 @@ class RegisterRequest(_EmailModel):
 
 class LoginRequest(_EmailModel):
     password: str
+    role: Role | None = Field(None, description="The portal the user chose to sign in to; omitted means any")
 
 
 class DemoRequest(BaseModel):

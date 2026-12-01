@@ -1,4 +1,4 @@
-/** Shared dark tooltip for Recharts: text uses ink tokens, the colour swatch carries identity. */
+/** Shared themed tooltip for Recharts: text uses ink tokens, the colour swatch carries identity. */
 export default function ChartTooltip({ active, payload, label, unit = "", labelFormatter }) {
   if (!active || !payload?.length) return null;
   return (

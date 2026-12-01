@@ -25,7 +25,7 @@ from app.agents.llm import engine_name
 from app.config import settings
 from app.rag import vector_store
 from app.rag.retriever import cite, format_context, retrieve_knowledge
-from app.services import ranking_service
+from app.services import persona_tests, ranking_service
 from app.services.ats_service import score_resume
 
 
@@ -54,6 +54,8 @@ class CandidateState(TypedDict, total=False):
     target_role: str
     job_description: str
     persona: str
+    benchmark: int
+    persona_test: dict
     profile: dict
     ats: dict
     contexts: dict
@@ -101,11 +103,13 @@ async def c_retrieve(s: CandidateState):
             "_engine": {"e": "chromadb"}}
 
 
-@traced("ATS Coach", "Wrote persona feedback and rewrote weak bullets")
+@traced("ATS Coach", "Ran the chosen persona's own test, wrote persona feedback and rewrote weak bullets")
 async def c_feedback(s: CandidateState):
-    fb, used = await ats_agent.coach(s["text"], s["profile"], s["ats"], s.get("persona", "hr_didi"),
+    persona = s.get("persona", "hr_didi")
+    fb, used = await ats_agent.coach(s["text"], s["profile"], s["ats"], persona,
                                      s.get("job_description", ""), s["contexts"]["feedback"])
-    return {"feedback": fb, "engines": {"coach": engine_name(used)}, "_engine": {"e": engine_name(used)}}
+    test = persona_tests.run(persona, s["text"], s["profile"], s["ats"], s.get("benchmark", 88))
+    return {"feedback": fb, "persona_test": test, "engines": {"coach": engine_name(used)}, "_engine": {"e": engine_name(used)}}
 
 
 @traced("Interview Coach", "Generated personalised technical, project, behavioural and HR questions")
@@ -200,10 +204,11 @@ def _candidate_graph():
 candidate_graph = _candidate_graph()
 
 
-async def analyze_candidate(text: str, target_role: str, job_description: str, persona: str) -> dict[str, Any]:
+async def analyze_candidate(text: str, target_role: str, job_description: str, persona: str,
+                            benchmark: int = 88) -> dict[str, Any]:
     state = await candidate_graph.ainvoke({
         "text": text, "target_role": target_role, "job_description": job_description,
-        "persona": persona, "engines": {}, "trace": [], "sources": [], "revisions": 0,
+        "persona": persona, "benchmark": benchmark, "engines": {}, "trace": [], "sources": [], "revisions": 0,
     })
     state.pop("contexts", None)
     return state

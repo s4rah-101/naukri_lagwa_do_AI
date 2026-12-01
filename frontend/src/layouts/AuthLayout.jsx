@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import Logo from "../components/common/Logo";
-import Mandala from "../components/desi/Mandala";
+import Sunburst from "../components/bombay/Sunburst";
 import Skyline from "../components/desi/Skyline";
 import { gsap, useMotion } from "../components/desi/gsap";
 
@@ -14,7 +14,7 @@ export default function AuthLayout({ title, subtitle, children }) {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-48 pt-12">
       <div className="jaali absolute inset-0 opacity-[0.05]" />
-      <Mandala size={760} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]" />
+      <Sunburst size={760} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]" />
       <Skyline className="absolute inset-x-0 bottom-0 h-56 w-full opacity-90" />
       <div className="absolute -left-20 -top-20 h-[420px] w-[420px] rounded-full bg-orange-500/10 blur-[140px]" />
       <div className="absolute -right-20 top-1/3 h-[420px] w-[420px] rounded-full bg-purple-500/10 blur-[150px]" />

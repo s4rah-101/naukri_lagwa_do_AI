@@ -42,12 +42,12 @@ export default function ProgressRing({ value = 0, size = 120, stroke = 10, label
               cx={size / 2 + Math.cos(a) * rr}
               cy={size / 2 + Math.sin(a) * rr}
               r={i % 3 === 0 ? 1.6 : 1}
-              fill={i / dots <= pct / 100 ? ringColor : "#cda557"}
+              fill={i / dots <= pct / 100 ? ringColor : "#9c7a2f"}
               fillOpacity={i / dots <= pct / 100 ? 0.9 : 0.25}
             />
           );
         })}
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#2c3243" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="#e2d5c0" strokeWidth={stroke} fill="none" />
         <circle
           data-arc
           cx={size / 2}

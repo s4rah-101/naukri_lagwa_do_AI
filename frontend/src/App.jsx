@@ -11,7 +11,7 @@ export default function App() {
         position="bottom-right"
         richColors
         closeButton
-        toastOptions={{ style: { background: "#161e31", border: "1px solid rgba(205,165,87,.3)", color: "#f7f2e9", fontFamily: "Poppins, sans-serif" } }}
+        toastOptions={{ style: { background: "#fffaf1", border: "1px solid rgba(30,26,23,.16)", color: "#1e1a17", fontFamily: "Poppins, sans-serif" } }}
       />
     </AuthProvider>
   );

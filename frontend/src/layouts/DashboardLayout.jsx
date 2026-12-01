@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import Mandala from "../components/desi/Mandala";
+import Sunburst from "../components/bombay/Sunburst";
 import { gsap, useMotion } from "../components/desi/gsap";
 import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
@@ -27,7 +27,7 @@ export default function DashboardLayout() {
   return (
     <div className="relative min-h-screen">
       <div className="jaali pointer-events-none fixed inset-0 opacity-[0.035]" />
-      <Mandala size={720} className="fixed -bottom-72 -right-72 opacity-[0.07]" />
+      <Sunburst size={720} className="fixed -bottom-72 -right-72 opacity-[0.07]" />
       <Sidebar open={open} onClose={() => setOpen(false)} />
       <div className="relative lg:pl-72">
         <Topbar onMenu={() => setOpen(true)} title={title} subtitle={subtitle} />

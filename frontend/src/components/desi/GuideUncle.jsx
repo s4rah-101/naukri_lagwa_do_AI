@@ -217,7 +217,7 @@ export default function GuideUncle() {
       >
         <Uncle variant="bust" size={80} talking={talking} waveKey={waveKey} className="absolute -bottom-1 left-1/2 h-full w-full -translate-x-1/2" />
         {!open && (
-          <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[11px] font-bold text-white ring-2 ring-base">
+          <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[11px] font-bold text-paper ring-2 ring-base">
             ?
           </span>
         )}

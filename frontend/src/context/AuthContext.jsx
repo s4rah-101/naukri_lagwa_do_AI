@@ -27,7 +27,7 @@ export function AuthProvider({ children }) {
     () => ({
       user,
       loading,
-      login: (email, password) => authApi.login(email, password).then(startSession),
+      login: (email, password, role) => authApi.login(email, password, role).then(startSession),
       register: (body) => authApi.register(body).then(startSession),
       demoLogin: (role) => authApi.demo(role).then(startSession),
       logout: () => {

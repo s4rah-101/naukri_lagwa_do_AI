@@ -17,7 +17,7 @@ export default function Sidebar({ open, onClose }) {
 
   return (
     <>
-      {open && <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={onClose} />}
+      {open && <div className="fixed inset-0 z-40 bg-ink/40 lg:hidden" onClick={onClose} />}
       <aside
         className={clsx(
           "fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-hidden border-r border-gold/15 bg-base-2/95 p-5 backdrop-blur-xl transition-transform lg:translate-x-0",
@@ -61,7 +61,7 @@ export default function Sidebar({ open, onClose }) {
         </div>
 
         <div className="desi-card relative mt-4 flex items-center gap-3 rounded-xl border border-gold/15 bg-surface/50 p-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-orange-500 to-purple-600 font-desi text-lg text-white ring-2 ring-gold/40">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-orange-500 to-purple-600 font-desi text-lg text-paper ring-2 ring-gold/40">
             {user?.name?.[0] ?? "?"}
           </div>
           <div className="min-w-0 flex-1">

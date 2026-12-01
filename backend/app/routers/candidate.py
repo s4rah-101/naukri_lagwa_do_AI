@@ -57,12 +57,12 @@ async def analyze(
 ):
     text = await read_resume(file)
     persona = persona if persona in PERSONAS else "hr_didi"
-    result = await coordinator.analyze_candidate(text, target_role, job_description[:8000], persona)
+    result = await coordinator.analyze_candidate(text, target_role, job_description[:8000], persona, await _benchmark())
     doc = await db.analyses.insert({
         "user_id": user["id"], "demo": bool(user.get("demo")), "filename": file.filename, "persona": persona,
         "job_description": job_description[:8000], "text": text[:20000],
-        **{k: result[k] for k in ("profile", "ats", "feedback", "interview", "roadmap", "projects", "plan", "review",
-                                  "sources", "engines", "trace")},
+        **{k: result[k] for k in ("profile", "ats", "feedback", "persona_test", "interview", "roadmap", "projects", "plan",
+                                  "review", "sources", "engines", "trace")},
         "tool_calls": result.get("tool_calls", []),
     })
     return await get_analysis(doc["id"], user)

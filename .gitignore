@@ -21,3 +21,6 @@ build/
 .idea/
 # Local data (JSON store, Chroma index)
 backend/data/
+
+# Local editor/agent tooling
+.claude/

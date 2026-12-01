@@ -1,103 +1,109 @@
 @import "tailwindcss";
 
 /*
-  "Neel" design system: indigo-dye night, sandstone text, terracotta and turmeric accents, peacock teal.
+  "Old Bombay" design system.
+  The base tokens are Bombay at night: charcoal sky, cream signage, BEST-bus red, kaali-peeli taxi yellow, Arabian Sea teal.
+  The whole app (landing, auth and every portal) ships as Bombay by day: index.html puts `.theme-paper` on <html>,
+  which flips the same tokens to a vintage-poster cream. Drop that class to get the night theme back.
+
   The stock Tailwind scales are re-pointed at this palette, so every existing utility
   (text-zinc-400, bg-orange-500, border-white/10 …) re-themes without touching component logic:
-    orange → terracotta     zinc, gray, slate → sandstone neutrals     yellow → turmeric
-    blue → peacock teal     purple → soft indigo     green → leaf     red → brick
-    black / white → indigo ink / ivory
+    orange → BEST red          zinc, gray, slate → cream / charcoal neutrals     yellow → taxi yellow
+    blue → Arabian Sea teal    purple → monsoon blue      green → Irani-café green     red → brick
 */
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-desi: "Tiro Devanagari Hindi", Georgia, serif;
+  --font-desi: "Rozha One", Georgia, serif;
+  --font-sign: "Teko", "Poppins", sans-serif;
 
-  --color-base: #0f1525;
-  --color-base-2: #0b101d;
-  --color-surface: #161e31;
-  --color-surface-2: #1e2840;
-  --color-gold: #cda557;
-  --color-kesar: #d9733a;
-  --color-peacock: #34968c;
-  --color-rani: #6774c9;
+  --color-base: #121318;
+  --color-base-2: #0d0e12;
+  --color-surface: #1b1d24;
+  --color-surface-2: #252832;
+  --color-gold: #d8b25a;
+  --color-kesar: #c8372d;
+  --color-peacock: #2e8a7f;
+  --color-rani: #5b7fa6;
+  --color-taxi: #f2c230;
+  --color-ink: #1e1a17;
+  --color-paper: #f4ebdd;
 
-  --color-black: #080c17;
-  --color-white: #f7f2e9;
+  --color-black: #08090c;
+  --color-white: #f6efe3;
 
-  --color-orange-50: #fdf4ec;
-  --color-orange-100: #fae3cf;
-  --color-orange-200: #f4c6a0;
-  --color-orange-300: #eda874;
-  --color-orange-400: #e58d50;
-  --color-orange-500: #d9733a;
-  --color-orange-600: #bc5c29;
-  --color-orange-700: #974822;
-  --color-orange-800: #73381e;
-  --color-orange-900: #572c1a;
-  --color-orange-950: #2f160c;
+  --color-orange-50: #fdeeea;
+  --color-orange-100: #fbd9d2;
+  --color-orange-200: #f6b5a8;
+  --color-orange-300: #f0907f;
+  --color-orange-400: #e86a58;
+  --color-orange-500: #c8372d;
+  --color-orange-600: #a92c23;
+  --color-orange-700: #87231c;
+  --color-orange-800: #6b1d18;
+  --color-orange-900: #521714;
+  --color-orange-950: #2c0a08;
 
-  --color-zinc-50: #faf7f2;
-  --color-zinc-100: #f3eee5;
-  --color-zinc-200: #e4ddd0;
-  --color-zinc-300: #cfc7b8;
-  --color-zinc-400: #aea697;
-  --color-zinc-500: #8a8474;
-  --color-zinc-600: #666156;
-  --color-zinc-700: #46454a;
-  --color-zinc-800: #2c3243;
-  --color-zinc-900: #1e2335;
-  --color-zinc-950: #141927;
+  --color-zinc-50: #fbf7f0;
+  --color-zinc-100: #f3ecdf;
+  --color-zinc-200: #e3d9c7;
+  --color-zinc-300: #cdc2ae;
+  --color-zinc-400: #aaa08e;
+  --color-zinc-500: #877e6f;
+  --color-zinc-600: #655e53;
+  --color-zinc-700: #45423d;
+  --color-zinc-800: #2c2d33;
+  --color-zinc-900: #1e2026;
+  --color-zinc-950: #15161b;
 
-  --color-gray-50: #faf7f2;
-  --color-gray-100: #f3eee5;
-  --color-gray-200: #e4ddd0;
-  --color-gray-300: #cfc7b8;
-  --color-gray-400: #aea697;
-  --color-gray-500: #8a8474;
-  --color-gray-600: #666156;
-  --color-gray-700: #46454a;
-  --color-gray-800: #2c3243;
-  --color-gray-900: #1e2335;
+  --color-gray-50: #fbf7f0;
+  --color-gray-100: #f3ecdf;
+  --color-gray-200: #e3d9c7;
+  --color-gray-300: #cdc2ae;
+  --color-gray-400: #aaa08e;
+  --color-gray-500: #877e6f;
+  --color-gray-600: #655e53;
+  --color-gray-700: #45423d;
+  --color-gray-800: #2c2d33;
+  --color-gray-900: #1e2026;
 
-  --color-slate-300: #cfc7b8;
-  --color-slate-400: #aea697;
-  --color-slate-500: #8a8474;
+  --color-slate-300: #cdc2ae;
+  --color-slate-400: #aaa08e;
+  --color-slate-500: #877e6f;
 
-  --color-yellow-100: #f6ebc9;
-  --color-yellow-200: #eed9a0;
-  --color-yellow-300: #e4c474;
-  --color-yellow-400: #d8ae52;
-  --color-yellow-500: #c4963a;
-  --color-yellow-600: #a07a2c;
+  --color-yellow-100: #fcefc2;
+  --color-yellow-200: #f9e08c;
+  --color-yellow-300: #f6d465;
+  --color-yellow-400: #f2c230;
+  --color-yellow-500: #d9a91c;
+  --color-yellow-600: #b08714;
 
-  --color-blue-200: #a8dcd5;
-  --color-blue-300: #78c7bd;
-  --color-blue-400: #4fb0a5;
-  --color-blue-500: #34968c;
-  --color-blue-600: #287870;
+  --color-blue-200: #b0ddd6;
+  --color-blue-300: #7cc4bb;
+  --color-blue-400: #4aa89c;
+  --color-blue-500: #2e8a7f;
+  --color-blue-600: #236d64;
 
-  --color-purple-300: #a9b2ec;
-  --color-purple-400: #8592dd;
-  --color-purple-500: #6774c9;
-  --color-purple-600: #5059ac;
+  --color-purple-300: #9db7d6;
+  --color-purple-400: #7b9cc4;
+  --color-purple-500: #5b7fa6;
+  --color-purple-600: #48698f;
 
-  --color-green-200: #c5e3bf;
-  --color-green-300: #a1d198;
-  --color-green-400: #7dbb72;
-  --color-green-500: #5e9f55;
-  --color-green-600: #4a8243;
+  --color-green-200: #c6e0b8;
+  --color-green-300: #a5cf92;
+  --color-green-400: #82b96c;
+  --color-green-500: #5f9a4b;
+  --color-green-600: #4a7c3a;
 
-  --color-emerald-300: #a1d198;
-  --color-emerald-400: #7dbb72;
-  --color-emerald-500: #5e9f55;
+  --color-emerald-300: #a5cf92;
+  --color-emerald-400: #82b96c;
+  --color-emerald-500: #5f9a4b;
 
-  --color-red-200: #f2c1b6;
-  --color-red-300: #ea9a88;
-  --color-red-400: #de735e;
-  --color-red-500: #c85640;
-  --color-red-600: #a84331;
+  --color-red-200: #f4c2b8;
+  --color-red-300: #ec9887;
+  --color-red-400: #e2715c;
+  --color-red-500: #c9533f;
+  --color-red-600: #a74130;
 
-  --animate-flicker: flicker 1.6s ease-in-out infinite;
   --animate-spin-slow: spin 60s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
 }
@@ -107,8 +113,57 @@
   --surface: var(--color-surface);
   --text: var(--color-white);
   --muted: var(--color-zinc-400);
-  --border: rgba(205, 165, 87, 0.14);
+  --border: rgba(216, 178, 90, 0.14);
   color-scheme: dark;
+}
+
+/*
+  Bombay by day. Everything inside `.theme-paper` reads as a vintage poster on cream paper:
+  the light/dark ends of the scales swap, and accent text shades darken so they stay readable on cream.
+*/
+.theme-paper {
+  color-scheme: light;
+  --color-base: #f4ebdd;
+  --color-base-2: #ece0cc;
+  --color-surface: #fffaf1;
+  --color-surface-2: #f7eddc;
+  --color-gold: #9c7a2f;
+  --color-black: #fffaf1;
+  --color-white: #1e1a17;
+
+  --color-zinc-50: #1e1a17;
+  --color-zinc-100: #2a2420;
+  --color-zinc-200: #3a322c;
+  --color-zinc-300: #4a4038;
+  --color-zinc-400: #5f5449;
+  --color-zinc-500: #7a6d60;
+  --color-zinc-600: #9a8b7b;
+  --color-zinc-700: #c4b49e;
+  --color-zinc-800: #e2d5c0;
+  --color-zinc-900: #ece0cc;
+  --color-zinc-950: #f4ebdd;
+  --color-gray-300: #4a4038;
+  --color-gray-400: #5f5449;
+  --color-gray-500: #7a6d60;
+
+  --color-orange-50: #521714;
+  --color-orange-100: #6b1d18;
+  --color-orange-200: #87231c;
+  --color-orange-300: #a92c23;
+  --color-orange-400: #b8322a;
+  --color-yellow-200: #7a5d0c;
+  --color-yellow-300: #8a6a10;
+  --color-green-300: #3f6e30;
+  --color-green-400: #4a7c3a;
+  --color-blue-300: #1f6259;
+  --color-blue-400: #236d64;
+  --color-red-300: #a74130;
+  --color-red-400: #a74130;
+  --color-purple-300: #3e5a7c;
+
+  --border: rgba(30, 26, 23, 0.14);
+  background-color: var(--color-base);
+  color: var(--color-white);
 }
 
 /* No manual `* { margin: 0; padding: 0 }` reset here: Tailwind's preflight already does it,
@@ -127,27 +182,30 @@ body {
   -webkit-font-smoothing: antialiased;
   background-color: var(--background);
   background-image:
-    radial-gradient(60rem 40rem at 10% -10%, rgba(217, 115, 58, 0.07), transparent 60%),
-    radial-gradient(50rem 40rem at 110% 110%, rgba(103, 116, 201, 0.08), transparent 60%),
-    radial-gradient(40rem 30rem at 90% 0%, rgba(52, 150, 140, 0.05), transparent 60%);
+    radial-gradient(60rem 40rem at 10% -10%, rgba(242, 194, 48, 0.05), transparent 60%),
+    radial-gradient(50rem 40rem at 110% 110%, rgba(46, 138, 127, 0.07), transparent 60%);
   background-attachment: fixed;
 }
 
 @layer base {
-  /* the display face ships one weight; never let the browser smear a fake bold over it */
-  .font-desi {
+  /* the display faces ship one weight; never let the browser smear a fake bold over them */
+  .font-desi,
+  .font-deva,
+  .font-sign {
     font-synthesis: none;
-    letter-spacing: 0.01em;
   }
   .font-deva {
-    font-family: "Tiro Devanagari Hindi", serif;
-    font-synthesis: none;
+    font-family: "Rozha One", serif;
+  }
+  .font-sign {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 }
 
 ::selection {
-  background: rgba(217, 115, 58, 0.4);
-  color: #f7f2e9;
+  background: rgba(242, 194, 48, 0.45);
+  color: #1e1a17;
 }
 
 ::-webkit-scrollbar {
@@ -160,12 +218,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(205, 165, 87, 0.28);
+  background: rgba(216, 178, 90, 0.3);
   border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(var(--color-orange-600), var(--color-rani));
+  background: var(--color-taxi);
 }
 
 ::-webkit-scrollbar:horizontal {
@@ -174,70 +232,88 @@ body {
 
 /* ---------- patterns ---------- */
 
-/* jaali: Mughal lattice screen. `.grid-overlay` kept as an alias for older markup */
+/* Art Deco scallops, as on Marine Drive facades. `.jaali` / `.grid-overlay` kept as aliases for older markup */
+.deco,
 .jaali,
 .grid-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23cda557' stroke-width='1.1'%3E%3Cpath d='M28 4c6 8 6 16 0 24-6-8-6-16 0-24zM28 52c-6-8-6-16 0-24 6 8 6 16 0 24zM4 28c8-6 16-6 24 0-8 6-16 6-24 0zM52 28c-8 6-16 6-24 0 8-6 16-6 24 0z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='56' cy='0' r='6'/%3E%3Ccircle cx='0' cy='56' r='6'/%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 56px 56px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Cg fill='none' stroke='%23d8b25a' stroke-width='1'%3E%3Cpath d='M0 28a24 24 0 0 1 48 0'/%3E%3Cpath d='M8 28a16 16 0 0 1 32 0'/%3E%3Cpath d='M16 28a8 8 0 0 1 16 0'/%3E%3Cpath d='M-24 14a24 24 0 0 1 48 0M24 14a24 24 0 0 1 48 0' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 28px;
 }
 
-/* rangoli dots, used on "fun" callout cards */
+.theme-paper .deco,
+.theme-paper .jaali {
+  filter: brightness(0.45) sepia(0.4);
+}
+
+/* taxi checker band */
+.checker {
+  background: repeating-conic-gradient(#1e1a17 0 25%, #f2c230 0 50%) 0 0 / 12px 12px;
+}
+
+/* hand-painted dots, used on "fun" callout cards */
 .desi-border {
-  background-image:
-    radial-gradient(circle, rgba(205, 165, 87, 0.35) 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(103, 116, 201, 0.25) 1px, transparent 1.6px);
-  background-size: 18px 18px;
-  background-position: 0 0, 9px 9px;
+  background-image: radial-gradient(circle, rgba(216, 178, 90, 0.3) 1px, transparent 1.6px);
+  background-size: 16px 16px;
 }
 
-/* paisley-and-lotus divider under section headings */
+/* Art Deco diamond divider under section headings */
 .ornament {
-  height: 18px;
+  height: 14px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' viewBox='0 0 40 18'%3E%3Cg fill='%23cda557'%3E%3Cpath d='M20 1c3 4 3 9 0 16-3-7-3-12 0-16z'/%3E%3Cpath d='M20 9c5-5 11-6 16-3-5 4-11 5-16 3zM20 9c-5-5-11-6-16-3 5 4 11 5 16 3z' opacity='.7'/%3E%3C/g%3E%3C/svg%3E")
-      center / 40px 18px no-repeat,
-    linear-gradient(90deg, transparent, rgba(205, 165, 87, 0.6) 30%, transparent 45%, transparent 55%, rgba(205, 165, 87, 0.6) 70%, transparent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14' viewBox='0 0 44 14'%3E%3Cg fill='%23d8b25a'%3E%3Cpath d='M22 0l7 7-7 7-7-7z'/%3E%3Cpath d='M10 4l3 3-3 3-3-3zM34 4l3 3-3 3-3-3z' opacity='.7'/%3E%3C/g%3E%3C/svg%3E")
+      center / 44px 14px no-repeat,
+    linear-gradient(90deg, transparent, rgba(216, 178, 90, 0.6) 25%, transparent 42%, transparent 58%, rgba(216, 178, 90, 0.6) 75%, transparent)
       center / 100% 1px no-repeat;
 }
 
-.tiranga-line {
-  height: 3px;
-  background: linear-gradient(90deg, #d9733a 0 33.3%, #f7f2e9 33.3% 66.6%, #5e9f55 66.6%);
+.theme-paper .ornament {
+  filter: brightness(0.55);
 }
 
 .text-kesar-gradient {
-  background: linear-gradient(100deg, #e4c474 0%, #e58d50 55%, #d9733a 100%);
+  background: linear-gradient(100deg, #f6d465 0%, #f2c230 45%, #e86a58 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* ---------- cards: gold trim + jharokha corner flourishes ---------- */
+.theme-paper .text-kesar-gradient {
+  background: linear-gradient(100deg, #c8372d 0%, #a92c23 60%, #87231c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------- cards: brass trim + Art Deco stepped corners ---------- */
 
 .desi-card:not(.absolute):not(.fixed):not(.sticky) {
   position: relative;
 }
 
 .desi-card {
-  border-color: rgba(205, 165, 87, 0.16) !important;
-  background-image: linear-gradient(160deg, rgba(217, 115, 58, 0.05), transparent 40%, rgba(103, 116, 201, 0.04));
+  border-color: rgba(216, 178, 90, 0.16) !important;
+  background-image: linear-gradient(160deg, rgba(242, 194, 48, 0.04), transparent 40%, rgba(46, 138, 127, 0.04));
   transition: border-color 0.3s, box-shadow 0.3s; /* never transform: GSAP owns it */
 }
 
 .desi-card:hover {
-  border-color: rgba(205, 165, 87, 0.32) !important;
-  box-shadow: 0 0 0 1px rgba(205, 165, 87, 0.06), 0 18px 50px -20px rgba(217, 115, 58, 0.35);
+  border-color: rgba(216, 178, 90, 0.34) !important;
+  box-shadow: 0 0 0 1px rgba(216, 178, 90, 0.06), 0 18px 50px -24px rgba(242, 194, 48, 0.3);
+}
+
+.theme-paper .desi-card {
+  border-color: rgba(30, 26, 23, 0.12) !important;
+  box-shadow: 0 1px 0 rgba(30, 26, 23, 0.04), 0 14px 34px -22px rgba(30, 26, 23, 0.35);
 }
 
 .desi-card::before,
 .desi-card::after {
   content: "";
   position: absolute;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
   opacity: 0.55;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23cda557' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M2 24V8a6 6 0 0 1 6-6h16'/%3E%3Cpath d='M6 24v-9a9 9 0 0 1 9-9h9' opacity='.5'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23cda557'/%3E%3C/g%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg fill='none' stroke='%23d8b25a' stroke-width='1.3'%3E%3Cpath d='M2 20V2h18'/%3E%3Cpath d='M6 20V6h14' opacity='.55'/%3E%3Cpath d='M10 20V10h10' opacity='.3'/%3E%3C/g%3E%3C/svg%3E")
     no-repeat;
   transition: opacity 0.3s;
 }
@@ -258,7 +334,7 @@ body {
   opacity: 0.95;
 }
 
-/* ---------- buttons: gold shimmer sweep ---------- */
+/* ---------- buttons: light sweep ---------- */
 
 .shimmer {
   position: relative;
@@ -272,7 +348,7 @@ body {
   inset: 0;
   z-index: -1;
   transform: translateX(-120%) skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgba(247, 242, 233, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(246, 239, 227, 0.4), transparent);
   transition: transform 0.7s ease;
 }
 
@@ -287,13 +363,6 @@ body {
   to { transform: translateX(-50%); }
 }
 
-@keyframes flicker {
-  0%, 100% { transform: scale(1, 1) rotate(-2deg); opacity: 1; }
-  25% { transform: scale(0.92, 1.08) rotate(2deg); opacity: 0.9; }
-  50% { transform: scale(1.05, 0.95) rotate(-1deg); }
-  75% { transform: scale(0.96, 1.06) rotate(3deg); opacity: 0.95; }
-}
-
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
@@ -305,7 +374,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-flicker,
   .animate-spin-slow,
   .animate-float { animation: none; }
   .shimmer::after { display: none; }

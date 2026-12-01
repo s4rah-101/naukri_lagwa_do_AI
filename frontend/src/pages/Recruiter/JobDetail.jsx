@@ -178,7 +178,7 @@ export default function JobDetail() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`rounded-full px-3 py-1 text-xs capitalize transition ${filter === f ? "bg-orange-500 text-white" : "bg-white/5 text-zinc-400 hover:text-white"}`}
+                className={`rounded-full px-3 py-1 text-xs capitalize transition ${filter === f ? "bg-orange-500 text-paper" : "bg-white/5 text-zinc-400 hover:text-white"}`}
               >
                 {f}
               </button>

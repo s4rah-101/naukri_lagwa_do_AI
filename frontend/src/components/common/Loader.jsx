@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { LOADING_LINES } from "../../constants/app";
-import Mandala from "../desi/Mandala";
+import Sunburst from "../bombay/Sunburst";
 import Uncle from "../desi/Uncle";
 import Spinner from "../ui/Spinner";
 
@@ -37,7 +37,7 @@ export default function Loader({ open, lines = LOADING_LINES, steps = [], title 
           <div className="jaali pointer-events-none absolute inset-0 opacity-[0.05]" />
           <div className="relative w-full max-w-md text-center">
             <div className="relative mx-auto mb-4 flex h-44 w-44 items-end justify-center">
-              <Mandala size={176} speed={3} className="absolute inset-0 opacity-60" />
+              <Sunburst size={176} speed={3} className="absolute inset-0 opacity-60" />
               <Uncle size={140} talking className="relative" />
             </div>
             <h2 className="font-desi text-3xl font-bold text-white">{title}</h2>

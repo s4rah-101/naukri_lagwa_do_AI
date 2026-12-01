@@ -39,7 +39,7 @@ export default function InterviewTab({ data }) {
               }}
               className={clsx(
                 "rounded-full px-4 py-1.5 text-sm transition",
-                cat === c ? "bg-orange-500 text-white" : "bg-white/5 text-zinc-400 hover:text-white",
+                cat === c ? "bg-orange-500 text-paper" : "bg-white/5 text-zinc-400 hover:text-white",
               )}
             >
               {c} {c !== "All" && <span className="opacity-60">({interview.questions.filter((q) => q.category === c).length})</span>}

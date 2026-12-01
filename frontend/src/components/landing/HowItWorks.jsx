@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import Mandala from "../desi/Mandala";
+import Sunburst from "../bombay/Sunburst";
 import { gsap, useMotion } from "../desi/gsap";
 
 const STEPS = [
@@ -82,7 +82,7 @@ export default function HowItWorks() {
 
   return (
     <section ref={root} id="how" className="relative overflow-hidden bg-linear-to-b from-transparent via-base-2/70 to-transparent py-24">
-      <Mandala size={700} className="absolute -right-60 top-10 opacity-[0.08]" />
+      <Sunburst size={700} className="absolute -right-60 top-10 opacity-[0.08]" />
       <div className="absolute left-1/2 top-0 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-orange-500/10 blur-[120px]" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
         <p className="text-center text-sm font-semibold uppercase tracking-widest text-orange-400">Agentic AI, LangGraph style</p>

@@ -3,7 +3,7 @@ import Spinner from "./Spinner";
 
 const styles = {
   primary:
-    "shimmer bg-linear-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-600/30 ring-1 ring-gold/30 hover:shadow-orange-500/50 hover:-translate-y-0.5",
+    "shimmer bg-linear-to-r from-orange-500 to-orange-600 text-paper shadow-lg shadow-orange-600/30 ring-1 ring-gold/30 hover:shadow-orange-500/50 hover:-translate-y-0.5",
   secondary: "shimmer border border-gold/25 bg-white/5 hover:bg-gold/10 hover:border-gold/45 text-white",
   ghost: "text-zinc-300 hover:text-white hover:bg-white/5",
   danger: "border border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20",

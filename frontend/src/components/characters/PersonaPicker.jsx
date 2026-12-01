@@ -47,6 +47,9 @@ export default function PersonaPicker({ value, onChange }) {
                 </span>
               </span>
               <span className="mt-0.5 block text-center text-xs leading-snug text-zinc-400">{p.tagline}</span>
+              <span className="mt-2 block rounded-lg border border-gold/20 bg-gold/10 px-2 py-1 text-center text-[11px] font-medium leading-snug text-zinc-200">
+                {p.test.icon} {p.test.name}
+              </span>
               {active && <motion.span layoutId="persona-check" className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-orange-400 ring-4 ring-orange-400/20" />}
             </motion.button>
           );
@@ -62,6 +65,12 @@ export default function PersonaPicker({ value, onChange }) {
           transition={{ type: "spring", stiffness: 300, damping: 26 }}
           className="mt-4 rounded-2xl border border-gold/15 bg-black/20 px-3 pt-3"
         >
+          <p className="px-1 pb-2 text-xs text-zinc-400">
+            <span className="font-semibold text-zinc-200">
+              {current.test.icon} {current.test.name}:
+            </span>{" "}
+            {current.test.what} Every character runs a different test and puts different fixes first.
+          </p>
           <Talker persona={current.id} name={current.name} text={intros[line % intros.length]} size={110} gestureKey={1}>
             <button
               type="button"

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import api from "../../services/api";
 import Badge from "../ui/Badge";
 
-/** Shows which engine is live (Gemini vs offline heuristics) so demos are never confusing. */
+/** Page header with title, subtitle and a backend-offline warning. */
 export default function Topbar({ onMenu, title, subtitle }) {
   const [health, setHealth] = useState(null);
 
@@ -21,16 +21,6 @@ export default function Topbar({ onMenu, title, subtitle }) {
         {subtitle && <p className="hidden truncate text-sm text-zinc-400 sm:block">{subtitle}</p>}
       </div>
       {health?.status === "down" && <Badge tone="red">● Backend offline</Badge>}
-      {health?.llm && (
-        <Badge tone={health.llm.enabled ? "green" : "yellow"} className="hidden sm:inline-flex">
-          ● {health.llm.enabled ? `LLM: ${health.llm.model}` : "Offline mode (heuristic)"}
-        </Badge>
-      )}
-      {health?.rag && (
-        <Badge tone="blue" className="hidden md:inline-flex">
-          RAG: {health.rag.ready ? `${health.rag.knowledge_chunks} chunks` : "warming up…"}
-        </Badge>
-      )}
     </header>
   );
 }

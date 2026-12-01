@@ -26,7 +26,7 @@ export default function PlanTab({ data }) {
                 transition={{ delay: i * 0.06 }}
                 className="flex gap-3 rounded-xl border border-white/10 bg-black/30 p-4"
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-500 text-sm font-bold text-white">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-500 text-sm font-bold text-paper">
                   {a.priority}
                 </span>
                 <div className="min-w-0 flex-1">

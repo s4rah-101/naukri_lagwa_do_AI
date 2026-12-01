@@ -2,9 +2,10 @@ import clsx from "clsx";
 import { useRef } from "react";
 import { gsap, useMotion } from "./gsap";
 
-const FAR = "#1e2840";
-const NEAR = "#141b2d";
-const LIGHT = "#d8ae52";
+// sepia poster tones for the cream "Bombay by day" theme
+const FAR = "#dcc6a6";
+const NEAR = "#b99772";
+const LIGHT = "#f2c230";
 
 const dome = (cx, y, r) => `M${cx - r} ${y} C${cx - r} ${y - r * 1.3} ${cx} ${y - r * 1.6} ${cx} ${y - r * 2} C${cx} ${y - r * 1.6} ${cx + r} ${y - r * 1.3} ${cx + r} ${y}Z`;
 
@@ -21,17 +22,17 @@ function Minaret({ x, top, w = 8 }) {
 function Auto() {
   return (
     <g data-auto transform="translate(-90 214)">
-      <path d="M4 0 Q6 -20 26 -22 L44 -22 Q48 -22 48 -16 L48 0Z" fill="#c4963a" />
-      <path d="M2 0 h50 v-6 h-50z" fill="#2f6b66" />
-      <rect x="30" y="-18" width="12" height="9" rx="1.5" fill="#0f1525" fillOpacity=".55" />
-      <circle cx="10" cy="2" r="5" fill="#0b101d" />
-      <circle cx="44" cy="2" r="5" fill="#0b101d" />
-      <circle cx="51" cy="-8" r="1.6" fill="#f7f2e9" />
+      <path d="M4 0 Q6 -20 26 -22 L44 -22 Q48 -22 48 -16 L48 0Z" fill="#f2c230" />
+      <path d="M2 0 h50 v-6 h-50z" fill="#1e1a17" />
+      <rect x="30" y="-18" width="12" height="9" rx="1.5" fill="#1e1a17" fillOpacity=".55" />
+      <circle cx="10" cy="2" r="5" fill="#1e1a17" />
+      <circle cx="44" cy="2" r="5" fill="#1e1a17" />
+      <circle cx="51" cy="-8" r="1.6" fill="#fffaf1" />
     </g>
   );
 }
 
-/** Night skyline of Indian landmarks; birds drift and an auto-rickshaw putters across. Decorative. */
+/** Daytime skyline of Indian landmarks; birds drift and an auto-rickshaw putters across. Decorative. */
 export default function Skyline({ className, moving = true }) {
   const root = useRef(null);
 
@@ -44,13 +45,10 @@ export default function Skyline({ className, moving = true }) {
 
   return (
     <svg ref={root} viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={clsx("pointer-events-none select-none", className)}>
-      <circle cx="1270" cy="52" r="20" fill="#f7f2e9" fillOpacity=".12" />
-      <circle cx="1262" cy="47" r="20" fill="#0f1525" fillOpacity=".55" />
-      {[[120, 40], [420, 26], [640, 60], [900, 34], [1100, 70], [1380, 30]].map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r="1.2" fill="#f7f2e9" fillOpacity=".4" />
-      ))}
+      <circle cx="1270" cy="52" r="26" fill="#f2c230" fillOpacity=".28" />
+      <circle cx="1270" cy="52" r="18" fill="#f2c230" fillOpacity=".45" />
       {[[560, 70], [585, 80], [610, 66]].map(([x, y]) => (
-        <path key={x} data-bird d={`M${x} ${y} q5 -5 10 0 q5 -5 10 0`} fill="none" stroke="#cfc7b8" strokeOpacity=".35" strokeWidth="1.4" />
+        <path key={x} data-bird d={`M${x} ${y} q5 -5 10 0 q5 -5 10 0`} fill="none" stroke="#7a6d60" strokeOpacity=".5" strokeWidth="1.4" />
       ))}
 
       <g fill={FAR}>

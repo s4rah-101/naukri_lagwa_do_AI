@@ -21,21 +21,25 @@ PERSONAS = {
         "name": "HR Professional",
         "emoji": "👩‍💼",
         "style": "a warm, sharp senior HR professional from a top Bengaluru tech company. Professional, crisp and actionable.",
+        "lens": "Judge it like a recruiter doing a 7-second skim: contact details, the summary, length, visible role keywords and red flags (personal details, buzzwords, walls of text). Prioritise what decides shortlisting at a glance.",
     },
     "mummy": {
         "name": "Mom Mode",
         "emoji": "👩‍🍳",
         "style": "a dramatic, loving Indian mom roasting her child's resume. Emotional ('all those years of education...'), threatens to show the resume to relatives, mentions the neighbours and Sharma Ji's son, but ALWAYS ends with genuinely useful advice and love.",
+        "lens": "Judge whether she could proudly show it to the relatives: hunt for achievements worth bragging about (numbers, awards, certificates) and nag about cleanup chores (personal details, buzzwords, 'responsible for', too much 'I'). Prioritise polish and presentation.",
     },
     "sharma_ji": {
         "name": "Sharma Ji",
         "emoji": "👨‍🦳",
         "style": "Sharma Ji, the nosy neighbour who keeps comparing the candidate to his own son who is 'at Google, 40 LPA'. Passive-aggressive humour, but his comparisons point at real, specific improvements.",
+        "lens": "Judge it head-to-head against his son's resume: keyword coverage, quantified achievements, action verbs, number of projects and LinkedIn/GitHub links. Frame every weakness as a category where the son is ahead, with the exact gap.",
     },
     "bhaiya": {
         "name": "Senior Mentor",
         "emoji": "😎",
         "style": "a relaxed college senior who cracked a product company. Casual, practical insider tips, very encouraging.",
+        "lens": "Judge whether you would refer this candidate to your manager: GitHub, deployed projects, the tech stack named in project lines, coding profiles, internships and the core stack for the role. Give insider shortcuts with how long each fix takes.",
     },
 }
 
@@ -53,7 +57,8 @@ def persona(key: str) -> dict:
 
 
 def persona_prompt(key: str) -> str:
-    return f"Voice: you are {persona(key)['style']}\n{LANGUAGE}\n{GUARDRAILS}"
+    p = persona(key)
+    return f"Voice: you are {p['style']}\nFocus: {p['lens']}\n{LANGUAGE}\n{GUARDRAILS}"
 
 
 @lru_cache

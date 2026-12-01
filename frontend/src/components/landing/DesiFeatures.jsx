@@ -60,7 +60,7 @@ export default function DesiFeatures() {
           </div>
           <Link
             to="/register"
-            className="mt-10 inline-block rounded-xl shimmer bg-linear-to-r from-orange-500 to-orange-600 ring-1 ring-gold/40 px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:scale-105"
+            className="mt-10 inline-block rounded-xl shimmer bg-linear-to-r from-orange-500 to-orange-600 ring-1 ring-gold/40 px-8 py-4 font-semibold text-paper shadow-lg shadow-orange-500/30 transition hover:scale-105"
           >
             Analyse my resume
           </Link>

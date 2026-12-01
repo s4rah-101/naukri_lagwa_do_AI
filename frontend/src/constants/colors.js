@@ -1,37 +1,44 @@
+// The app ships in the "Bombay by day" paper theme (see index.css), so these JS-side tokens
+// are tuned for ink-on-cream. They feed SVG/Recharts props, which can't read the CSS theme.
 const COLORS = {
-  primary: "#0f1525",
-  secondary: "#1e2840",
-  accent: "#d9733a",
-  success: "#5e9f55",
-  danger: "#c85640",
+  primary: "#f4ebdd",
+  secondary: "#f7eddc",
+  accent: "#c8372d",
+  success: "#4a7c3a",
+  danger: "#a74130",
 
-  background: "#0f1525",
-  surface: "#161e31",
+  background: "#f4ebdd",
+  surface: "#fffaf1",
 
-  text: "#f7f2e9",
-  muted: "#aea697",
+  text: "#1e1a17",
+  muted: "#5f5449",
 
-  border: "rgba(205,165,87,0.14)",
+  border: "rgba(30,26,23,0.14)",
 };
 
-// Chart tokens for the indigo #161e31 surface: terracotta, teal, indigo, turmeric.
+// Chart tokens for the cream #fffaf1 surface: BEST red, sea teal, monsoon blue, mustard.
+// Taxi yellow is too light to read on paper, so it is not a series colour here.
 // Categorical slots are assigned in this fixed order, never cycled.
 export const CHART = {
-  single: "#d9733a", // single-series marks use terracotta
-  series: ["#d9733a", "#4fb0a5", "#8592dd", "#d8ae52"],
-  grid: "rgba(205,165,87,0.09)",
-  axis: "#8a8474",
-  text: "#e4ddd0",
-  muted: "#aea697",
-  surface: "#161e31",
+  single: "#c8372d", // single-series marks use BEST red
+  series: ["#c8372d", "#2e8a7f", "#5b7fa6", "#b08714"],
+  grid: "rgba(30,26,23,0.08)",
+  axis: "#7a6d60",
+  text: "#3a322c",
+  muted: "#5f5449",
+  surface: "#fffaf1",
+  cursor: "rgba(30,26,23,0.05)",
 };
 
 // Reserved status palette: always paired with an icon/label, never used as a series colour.
+// Dark enough to work as text on cream as well as fills.
 export const STATUS = {
-  good: "#7dbb72",
-  warning: "#d8ae52",
-  serious: "#e58d50",
-  critical: "#de735e",
+  good: "#4a7c3a",
+  info: "#236d64",
+  warning: "#9a7410",
+  serious: "#b8582a",
+  critical: "#b8322a",
+  neutral: "#7a6d60",
 };
 
 export default COLORS;

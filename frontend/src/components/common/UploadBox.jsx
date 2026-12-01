@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { FileText, UploadCloud, X } from "lucide-react";
 import { useRef, useState } from "react";
-import Mandala from "../desi/Mandala";
+import Sunburst from "../bombay/Sunburst";
 
 const ACCEPT = ".pdf,.docx,.txt";
 const MAX_MB = 5;
@@ -41,7 +41,7 @@ export default function UploadBox({ files, onChange, multiple = false, hint }) {
       >
         <span className="desi-border pointer-events-none absolute inset-0 opacity-40" />
         <span className="relative mb-3 flex h-20 w-20 items-center justify-center">
-          <Mandala size={80} speed={drag ? 8 : 2} className="absolute inset-0 opacity-60 transition-opacity group-hover:opacity-100" />
+          <Sunburst size={80} speed={drag ? 8 : 2} className="absolute inset-0 opacity-60 transition-opacity group-hover:opacity-100" />
           <UploadCloud size={30} className="relative text-orange-300 transition-transform duration-300 group-hover:-translate-y-1" />
         </span>
         <p className="relative font-semibold text-white">

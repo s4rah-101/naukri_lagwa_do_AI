@@ -1,11 +1,11 @@
 import { useRef } from "react";
 import { gsap, useMotion } from "../desi/gsap";
 
-// terracotta, ivory and teal paper petals, plus the odd sparkle
+// taxi-yellow, cream and BEST-red paper confetti, plus the odd sparkle
 const PETALS = [
-  { bg: "radial-gradient(circle at 40% 35%, #e4c474, #d9733a)", w: 12, h: 9 },
-  { bg: "radial-gradient(circle at 40% 35%, #f7f2e9, #cda557)", w: 11, h: 8 },
-  { bg: "radial-gradient(circle at 40% 35%, #78c7bd, #287870)", w: 10, h: 13 },
+  { bg: "radial-gradient(circle at 40% 35%, #f6d465, #f2c230)", w: 12, h: 9 },
+  { bg: "radial-gradient(circle at 40% 35%, #f6efe3, #d8b25a)", w: 11, h: 8 },
+  { bg: "radial-gradient(circle at 40% 35%, #ec9887, #c8372d)", w: 10, h: 13 },
 ];
 const EMOJI = ["✨"];
 
