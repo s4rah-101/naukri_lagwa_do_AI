@@ -79,6 +79,16 @@ Requirements: Node.js 20+, Python 3.10+.
 | `MONGO_URI` | empty | Optional MongoDB. Empty stores JSON files in `backend/data/` |
 | `JWT_SECRET` | dev value | Set a unique secret outside local development |
 
+## Deployment
+
+The frontend runs on Vercel, the API on Render and data in MongoDB Atlas.
+
+1. **MongoDB Atlas:** create a free M0 cluster and a database user, allow access from `0.0.0.0/0`, and copy the `mongodb+srv://` connection string.
+2. **Render (API):** New → Blueprint → select this repo. `render.yaml` installs the slim `backend/requirements-render.txt` (no PyTorch; embeddings run the same MiniLM model on ONNX Runtime so it fits the free 512 MB instance). Enter `GOOGLE_API_KEY`, `MONGO_URI`, and `CORS_ORIGINS` (your Vercel URL). Check `https://<service>.onrender.com/api/health`.
+3. **Vercel (frontend):** import the repo, set **Root Directory** to `frontend`, and add `VITE_API_URL=https://<service>.onrender.com`. `frontend/vercel.json` handles the Vite build and client-side routes.
+
+On the free plan Render sleeps after 15 idle minutes (the first request then takes about a minute) and its disk is temporary: the knowledge base is re-indexed on each start, while users, jobs and analyses persist in Atlas.
+
 ## Project structure
 
 ```text
