@@ -11,6 +11,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote_plus, unquote_plus
 
 from app.config import settings
 
@@ -116,6 +117,29 @@ class MongoCollection:
         return (await self.c.delete_many(query)).deleted_count
 
 
+def normalize_mongo_uri(uri: str) -> str:
+    """Percent-escape the username and password so pasted Atlas strings work with any password.
+
+    Also tolerates surrounding quotes/whitespace and a password left wrapped in <...>.
+    """
+    uri = uri.strip().strip("\"'")
+    scheme, sep, rest = uri.partition("://")
+    if not sep or "@" not in rest:
+        return uri
+    # Hosts never contain "@", so the last one ends the credentials (passwords may contain "@" or "/").
+    authority_end = rest.find("/", rest.rfind("@"))
+    authority = rest if authority_end == -1 else rest[:authority_end]
+    tail = "" if authority_end == -1 else rest[authority_end:]
+    userinfo, _, hosts = authority.rpartition("@")
+    user, has_pwd, pwd = userinfo.partition(":")
+    if pwd.startswith("<") and pwd.endswith(">"):
+        pwd = pwd[1:-1]
+    creds = quote_plus(unquote_plus(user))
+    if has_pwd:
+        creds += ":" + quote_plus(unquote_plus(pwd))
+    return f"{scheme}://{creds}@{hosts}{tail}"
+
+
 class Database:
     COLLECTIONS = ("users", "analyses", "jobs", "interviews")
 
@@ -127,7 +151,8 @@ class Database:
         if settings.mongo_uri:
             from motor.motor_asyncio import AsyncIOMotorClient
 
-            db = AsyncIOMotorClient(settings.mongo_uri, serverSelectionTimeoutMS=3000)[settings.mongo_db]
+            uri = normalize_mongo_uri(settings.mongo_uri)
+            db = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000)[settings.mongo_db]
             self._cols = {name: MongoCollection(db[name]) for name in self.COLLECTIONS}
             self.backend = "mongodb"
         else:
