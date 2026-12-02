@@ -24,6 +24,8 @@ PDF → Resume Parser → ATS Scorer → Knowledge Retriever (RAG)
                                         │ passed
                                         ▼
                                    Synthesizer → Action Plan
+                                        ▼
+                                   Resume Builder → Your Ideal Resume
 ```
 
 | Bootcamp concept | Where it shows up |

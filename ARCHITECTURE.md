@@ -13,6 +13,7 @@ The report opens on **Action Plan**, the synthesized overall recommendations. Th
 | Action Plan | Synthesizer + Quality Reviewer | What should I do first, and why? |
 | ATS Report | Deterministic ATS scorer | How does my resume score, and on what? |
 | Sudhaar (Fixes) | ATS Coach | Which exact lines should I rewrite, and how? |
+| Your Ideal Resume | Resume Builder | What does my resume look like with every fix applied? |
 | Projects | Project Recommender (ReAct) | What should I build to strengthen the resume? |
 | Career Roadmap | Career Strategist | Which skills should I learn, in what order? |
 | Interview Prep / Mock Interview | Interview Coach | What will I be asked? |
@@ -35,7 +36,8 @@ flowchart TD
   Q -- issues found and<br/>revision budget left --> V[Reviser]
   V --> Q
   Q -- passed or<br/>budget spent --> Y[Synthesizer]
-  Y --> E([Report])
+  Y --> B[Resume Builder]
+  B --> E([Report])
 ```
 
 ### Patterns used
@@ -71,6 +73,7 @@ flowchart TD
 | **Project Recommender** | `project_agent.py` | ReAct agent with 4 tools → `ProjectPlan` | Greedy set cover over a skill-tagged project catalogue |
 | **Quality Reviewer** | `review_agent.py` | None: deterministic critic | (always deterministic) |
 | **Synthesizer** | `synthesizer_agent.py` | Prioritised `ActionPlan` from all findings | Severity- and impact-ranked merge |
+| **Resume Builder** | `ideal_resume_agent.py` | None: rebuilds the candidate's own resume from the reviewed rewrites, summary, keywords and top project, with [placeholders] for unknown facts | (always deterministic, so it can't invent facts) |
 
 ### Project Recommender: a tool-calling agent
 

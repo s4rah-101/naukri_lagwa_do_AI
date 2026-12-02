@@ -6,7 +6,7 @@ Candidate pipeline (fan-out, join, reflect-and-revise loop, synthesis):
                                           +-> roadmap ------+-> review --(issues & budget left)--> revise --+
                                           +-> projects -----+     |  ^                                      |
                                               (ReAct tools)       |  +--------------------------------------+
-                                                                  +--(passed / budget spent)--> synthesize -> END
+                                                                  +--(passed / budget spent)--> synthesize -> ideal_resume -> END
 
 Recruiter screening pipeline (one run per resume, executed concurrently):
     parse -> ats_score -> semantic_match -> recruiter_note -> END
@@ -19,8 +19,8 @@ from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from app.agents import (ats_agent, career_agent, interview_agent, project_agent, recruiter_agent, resume_agent,
-                        review_agent, synthesizer_agent)
+from app.agents import (ats_agent, career_agent, ideal_resume_agent, interview_agent, project_agent, recruiter_agent,
+                        resume_agent, review_agent, synthesizer_agent)
 from app.agents.llm import engine_name
 from app.config import settings
 from app.rag import vector_store
@@ -68,6 +68,7 @@ class CandidateState(TypedDict, total=False):
     review: dict
     revisions: int
     plan: dict
+    ideal_resume: dict
     engines: Annotated[dict, operator.or_]
     trace: Annotated[list, operator.add]
 
@@ -180,6 +181,11 @@ async def c_synthesize(s: CandidateState):
     return {"plan": plan, "engines": {"synthesizer": engine_name(used)}, "_engine": {"e": engine_name(used)}}
 
 
+@traced("Resume Builder", "Rebuilt the resume with every reviewed fix applied (placeholders for unknown facts)")
+async def c_ideal(s: CandidateState):
+    return {"ideal_resume": ideal_resume_agent.build(s["text"], s["profile"], s["ats"], s["feedback"], s["projects"], s["roadmap"])}
+
+
 SPECIALISTS = ("ats_coach", "interview", "roadmap", "projects")
 
 
@@ -187,7 +193,8 @@ def _candidate_graph():
     g = StateGraph(CandidateState)
     for name, fn in [("parse", c_parse), ("ats_score", c_score), ("retrieve", c_retrieve),
                      ("ats_coach", c_feedback), ("interview", c_interview), ("roadmap", c_roadmap),
-                     ("projects", c_projects), ("review", c_review), ("revise", c_revise), ("synthesize", c_synthesize)]:
+                     ("projects", c_projects), ("review", c_review), ("revise", c_revise), ("synthesize", c_synthesize),
+                     ("ideal_resume", c_ideal)]:
         g.add_node(name, fn)
     g.add_edge(START, "parse")
     g.add_edge("parse", "ats_score")
@@ -197,7 +204,8 @@ def _candidate_graph():
     g.add_edge(list(SPECIALISTS), "review")  # join: waits for all four specialists
     g.add_conditional_edges("review", route_after_review, {"revise": "revise", "synthesize": "synthesize"})
     g.add_edge("revise", "review")
-    g.add_edge("synthesize", END)
+    g.add_edge("synthesize", "ideal_resume")
+    g.add_edge("ideal_resume", END)
     return g.compile()
 
 

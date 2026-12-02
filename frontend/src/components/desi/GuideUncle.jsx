@@ -20,6 +20,7 @@ const REPORT_TABS = {
   plan: "Start with action #1. Small resume fixes pay off fastest; the bigger projects come after.",
   ats: "Each bar is one ATS rule. Fix the shortest bars first, they cost the most points.",
   fixes: "Copy the rewritten lines, but replace every [X] with your real numbers. Never invent them.",
+  ideal: "This is your resume after every fix. Fill each [blank] with real details, then upload it again to see your new score.",
   projects: "Build one of these properly, deployed with a good README, rather than three half-done ones.",
   roadmap: "Two focused hours a day for six months beats a weekend of cramming. Tick off one milestone at a time.",
   prep: "Read the 'why it's asked' line. Interviewers test the thinking behind the answer, not the answer itself.",

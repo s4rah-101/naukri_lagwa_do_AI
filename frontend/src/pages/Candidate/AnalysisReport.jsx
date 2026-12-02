@@ -13,6 +13,7 @@ import { candidateApi } from "../../services/resume";
 import AgentsTab from "./report/AgentsTab";
 import AtsTab from "./report/AtsTab";
 import FixesTab from "./report/FixesTab";
+import IdealResumeTab from "./report/IdealResumeTab";
 import InterviewTab from "./report/InterviewTab";
 import MockInterview from "./report/MockInterview";
 import PersonaTestTab from "./report/PersonaTestTab";
@@ -27,6 +28,7 @@ const TABS = [
   { id: "plan", label: "✅ Action Plan", needs: "plan" },
   { id: "ats", label: "📊 ATS Report" },
   { id: "fixes", label: "🔧 Fixes" },
+  { id: "ideal", label: "📄 Your Ideal Resume", needs: "ideal_resume" },
   { id: "projects", label: "🛠️ Projects", needs: "projects" },
   { id: "roadmap", label: "🗺️ Career Roadmap" },
   { id: "prep", label: "📝 Interview Prep" },
@@ -117,6 +119,7 @@ export default function AnalysisReport() {
         {tab === "ats" && <AtsTab data={data} />}
         {tab === "projects" && <ProjectsTab data={data} />}
         {tab === "fixes" && <FixesTab data={data} />}
+        {tab === "ideal" && <IdealResumeTab data={data} />}
         {tab === "prep" && <InterviewTab data={data} />}
         {tab === "mock" && <MockInterview analysisId={data.id} />}
         {tab === "roadmap" && <RoadmapTab data={data} />}

@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 
-from app.agents import coordinator, interview_agent
+from app.agents import coordinator, ideal_resume_agent, interview_agent
 from app.agents.llm import PERSONAS, engine_name
 from app.database.mongodb import db, now_iso
 from app.models.user import AnswerRequest
@@ -63,7 +63,7 @@ async def analyze(
         "user_id": user["id"], "demo": bool(user.get("demo")), "filename": file.filename, "persona": persona,
         "job_description": job_description[:8000], "text": text[:20000],
         **{k: result[k] for k in ("profile", "ats", "feedback", "persona_test", "interview", "roadmap", "projects", "plan",
-                                  "review", "sources", "engines", "trace")},
+                                  "ideal_resume", "review", "sources", "engines", "trace")},
         "tool_calls": result.get("tool_calls", []),
     })
     return await get_analysis(doc["id"], user)
@@ -78,6 +78,9 @@ async def list_analyses(user: dict = Depends(current_user)):
 async def get_analysis(analysis_id: str, user: dict = Depends(current_user)):
     doc = await _owned(db.analyses, analysis_id, user)
     history = [s for s in await db.analyses.find({"user_id": doc["user_id"]}) if s["id"] != doc["id"]]
+    if not doc.get("ideal_resume") and doc.get("text") and doc.get("feedback"):  # reports saved before the builder existed
+        doc["ideal_resume"] = ideal_resume_agent.build(doc["text"], doc["profile"], doc["ats"], doc["feedback"],
+                                                       doc.get("projects"), doc.get("roadmap"))
     return {
         **{k: v for k, v in doc.items() if k != "text"},
         "benchmark": await _benchmark(),
