@@ -28,14 +28,15 @@ class PipelineTest(unittest.TestCase):
         cls.result = run()
 
     def test_produces_every_report_section(self):
-        for key in ("profile", "ats", "feedback", "interview", "roadmap", "projects", "review", "plan", "sources", "trace"):
+        for key in ("profile", "ats", "feedback", "interview", "roadmap", "projects", "review", "plan", "ideal_resume",
+                    "sources", "trace"):
             self.assertIn(key, self.result)
 
     def test_trace_follows_graph_order(self):
         agents = [t["agent"] for t in self.result["trace"]]
         self.assertEqual(agents[:3], ["Resume Parser", "ATS Scorer", "Knowledge Retriever"])
         self.assertEqual(set(agents[3:7]), {"ATS Coach", "Interview Coach", "Career Strategist", "Project Recommender"})
-        self.assertEqual(agents[-2:], ["Quality Reviewer", "Synthesizer"])
+        self.assertEqual(agents[-3:], ["Quality Reviewer", "Synthesizer", "Resume Builder"])
 
     def test_projects_close_real_gaps(self):
         have = set(self.result["profile"]["skills"])
@@ -290,6 +291,49 @@ class RoleDetectionTest(unittest.TestCase):
         for tech in ("Data Structures & Algorithms", "System Design", "CI/CD", "GitHub"):
             self.assertNotIn(tech, advice)
         self.assertNotIn("missing_github", [i["code"] for i in result["ats"]["issues"]])
+
+
+class IdealResumeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = run()
+        cls.ideal = cls.result["ideal_resume"]
+        cls.text = cls.ideal["plain_text"]
+
+    def test_applies_the_coach_rewrites(self):
+        for imp in self.result["feedback"]["improvements"]:
+            if imp["before"]:
+                self.assertIn(imp["after"].rstrip("."), self.text)
+                self.assertNotIn(imp["before"], self.text)
+
+    def test_drops_outdated_details_and_cliches(self):
+        low = self.text.lower()
+        for junk in ("father's name", "date of birth", "marital status", "i hereby declare", "hobbies", "team player"):
+            self.assertNotIn(junk, low)
+        self.assertTrue(self.ideal["removed"])
+
+    def test_keeps_real_facts_and_flags_missing_ones(self):
+        self.assertIn("Amity University", self.text)
+        self.assertIn("rahulgupta2002@gmail.com", self.text)
+        self.assertIn("[linkedin.com/in/your-name]", self.text)
+        self.assertNotIn(FABRICATED, self.text)
+        sections = [s["title"] for s in self.ideal["sections"]]
+        self.assertLess(sections.index("Education"), sections.index("Projects"))  # fresher layout
+
+    def test_missing_keywords_are_marked_as_suggestions(self):
+        skills = next(s for s in self.ideal["sections"] if s["kind"] == "skills")
+        suggested = [i for g in skills["groups"] if g["suggested"] for i in g["items"]]
+        have = {s.lower() for s in self.result["profile"]["skills"]}
+        self.assertTrue(suggested)
+        self.assertFalse(have & {s.lower() for s in suggested})
+
+    def test_strong_bullets_are_left_alone(self):
+        text = (SAMPLES / "ananya_iyer_fullstack.txt").read_text("utf-8")
+        ideal = run(text)["ideal_resume"]
+        bullets = [b for s in ideal["sections"] if s["kind"] == "entries" for e in s["entries"] for b in e["bullets"]]
+        kept = [b for b in bullets if "42%" in b["original"]]
+        self.assertTrue(kept and not kept[0]["changed"])
+        self.assertNotIn("[metric]", " ".join(b["text"] for b in bullets if "1,200" in b["original"]))
 
 
 if __name__ == "__main__":

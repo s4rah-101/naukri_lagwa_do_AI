@@ -89,6 +89,11 @@ LENS_INTRO = {
 }
 
 
+def has_number(text: str) -> bool:
+    """Metric units plus plain counts like '1,200 students' or '3 hostels'."""
+    return bool(METRIC_RX.search(text) or re.search(r"\d[\d,.]*\s*[a-z%+]", text, re.I))
+
+
 def polish_bullet(bullet: str) -> str:
     """Heuristic rewrite: strong verb up front, weak phrase removed, metric placeholder appended."""
     text = bullet.strip().rstrip(".")
@@ -105,7 +110,7 @@ def polish_bullet(bullet: str) -> str:
     rewritten = {v.split()[0] for v in (*WEAK_TO_VERB.values(), *GERUND_TO_VERB.values())}
     if first.lower() not in ACTION_VERBS and first not in rewritten:
         text = f"Built {text[0].lower()}{text[1:]}" if text else text
-    if not METRIC_RX.search(text):
+    if not has_number(text):
         text += ", improving [metric] by [X]% for [N]+ users"
     return text[0].upper() + text[1:] + "."
 
