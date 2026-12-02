@@ -5,7 +5,7 @@ is reproducible and comparable across thousands of resumes (and across LLM outag
 """
 import re
 
-from app.services.skills import ROLE_PROFILES, extract_skills, guess_role, role_profile
+from app.services.skills import ROLE_PROFILES, TECH_FAMILIES, extract_skills, guess_role, role_family, role_profile
 
 ACTION_VERBS = {
     "achieved", "architected", "automated", "boosted", "built", "collaborated", "created", "cut", "delivered",
@@ -46,7 +46,7 @@ ISSUE_LABELS = {
     "first_person": "Written in first person (I / my)",
     "long_bullets": "Bullets too long to skim",
 }
-TECH_ROLES = {r for r in ROLE_PROFILES if r not in {"Product Manager"}}
+TECH_ROLES = {r for r in ROLE_PROFILES if role_family(r) in TECH_FAMILIES}  # GitHub matters for these
 
 
 def parse_job_description(jd: str) -> dict:
@@ -81,7 +81,7 @@ def score_resume(text: str, profile: dict, target_role: str = "", job_descriptio
 
     role, rp = role_profile(target_role)
     if not role:
-        role = guess_role(skills)
+        role = guess_role(skills, text)
         rp = ROLE_PROFILES[role]
 
     # 1. Sections (20)

@@ -3,6 +3,7 @@ import re
 
 from app.agents.llm import GUARDRAILS, LANGUAGE, structured, structured_chat
 from app.models.resume import AnswerEvaluation, InterviewPrep, InterviewQuestion
+from app.services.skills import TECH_FAMILIES, role_family
 
 INTERVIEWERS = {
     "hr_uncle": {
@@ -48,8 +49,59 @@ TECH_BANK = {
     "Power BI": ["What's the difference between a calculated column and a measure in DAX?", "How do you optimise a slow Power BI report?"],
     "Selenium": ["How do you handle flaky tests in Selenium?", "Explain the Page Object Model."],
     "Kotlin": ["Explain coroutines vs threads.", "What are sealed classes and when do you use them?"],
+    # core engineering
+    "AutoCAD": ["How do you set up layers and dimension styles for a drawing someone else will use?", "What's the difference between model space and paper space?"],
+    "SolidWorks": ["How do you build a model so design changes don't break it?", "Explain how you'd create an assembly with mates and check interference."],
+    "GD&T": ["What is the difference between flatness and parallelism?", "Why use a position tolerance instead of plus-minus dimensions?"],
+    "ANSYS": ["How do you check if your mesh is fine enough?", "Your FEA shows a stress spike at a sharp corner. Is it real?"],
+    "Manufacturing Processes": ["How would you choose between casting and machining for a part?", "What causes porosity in welding and how do you prevent it?"],
+    "Lean Manufacturing": ["Name the 7 wastes and give an example of one you removed.", "How would you run a kaizen on a bottleneck station?"],
+    "Six Sigma": ["Walk me through DMAIC on a real problem.", "What does a process capability (Cpk) of 0.8 tell you?"],
+    "Power Systems": ["Why do we use high voltage for transmission?", "How would you size a cable for a 50 kW load?"],
+    "PLC": ["How does a PLC scan cycle work?", "How would you write an interlock so two motors never run together?"],
+    "Embedded C": ["What does the volatile keyword do and when do you need it?", "How would you debounce a push button in firmware?"],
+    "Microcontrollers": ["Polling vs interrupts: when would you use each?", "How do you reduce power consumption on a battery-powered board?"],
+    "Verilog": ["Blocking vs non-blocking assignments: what's the difference?", "How do you avoid latches in combinational logic?"],
+    "Static Timing Analysis": ["What are setup and hold violations, and how do you fix each?", "What is clock skew?"],
+    "Structural Analysis": ["How do you decide the depth of a beam?", "What load combinations do you consider for a residential building?"],
+    "Quantity Estimation": ["How do you prepare a BOQ for an RCC slab?", "What is the difference between an estimate and a tender rate?"],
+    "Site Execution": ["Concrete cubes failed at 7 days. What do you do?", "How do you plan daily work and manpower on site?"],
+    "Process Engineering": ["How do you read a P&ID?", "How would you debottleneck a distillation column?"],
+    # business & finance
+    "Accounting": ["Explain the three golden rules of accounting with examples.", "What is the difference between provisions and reserves?"],
+    "Tally": ["How do you record a purchase with GST in TallyPrime?", "How do you pass a debit note for a purchase return?"],
+    "GST": ["What is input tax credit and when can't you claim it?", "Explain the difference between GSTR-1 and GSTR-3B."],
+    "Taxation": ["When is TDS deducted on contractor payments, and at what rate?", "Old vs new tax regime: how would you advise a salaried employee?"],
+    "Financial Modeling": ["Walk me through how the three financial statements link.", "How do you choose the terminal growth rate in a DCF?"],
+    "Financial Analysis": ["Which ratios would you check first for a manufacturing company?", "Revenue grew 20% but cash fell. Why could that happen?"],
+    "Business Analysis": ["How do you handle a stakeholder who keeps changing requirements?", "How do you write a good user story with acceptance criteria?"],
+    "Project Management": ["Your project is two weeks late. What do you do?", "How do you track risks on a project?"],
+    "Supply Chain Management": ["How would you cut stock-outs without raising inventory cost?", "What is the bullwhip effect?"],
+    # marketing, sales, HR, support
+    "SEO": ["How would you find keywords for a new website?", "Traffic dropped 30% after an update. How do you investigate?"],
+    "Digital Marketing": ["How would you spend ₹50,000 to launch a local brand online?", "Which metrics tell you a campaign is working?"],
+    "Performance Marketing": ["How do you lower cost per lead on Meta ads?", "What would you test first in an underperforming Google Ads campaign?"],
+    "Social Media Marketing": ["How do you plan a monthly content calendar?", "Engagement is falling. What do you change?"],
+    "Content Writing": ["How do you research a topic you know nothing about?", "How do you write for SEO without making the article boring?"],
+    "B2B Sales": ["Sell me this pen.", "How do you handle the objection 'your price is too high'?"],
+    "Lead Generation": ["How do you qualify a lead?", "What does your cold-call or cold-email opening look like?"],
+    "Recruitment": ["How do you source candidates for a hard-to-fill role?", "A selected candidate declines the offer at the last minute. What do you do?"],
+    "Labour Laws": ["When are PF and ESI applicable to an employee?", "What are the key points of the new labour codes?"],
+    "Customer Service": ["How do you calm down an angry customer?", "How do you handle a request you can't fulfil?"],
+    # design, healthcare, legal, education
+    "Figma": ["How do you use components and auto layout to keep designs consistent?", "Walk me through how you hand off a design to developers."],
+    "User Research": ["How do you run a user interview without leading the user?", "How do you turn research notes into design decisions?"],
+    "Graphic Design": ["How do you choose fonts and colours for a brand?", "How do you take feedback from a client who 'doesn't like it'?"],
+    "Pharmacovigilance": ["What are the four minimum criteria for a valid ICSR?", "What is the difference between an adverse event and an adverse drug reaction?"],
+    "Good Clinical Practice": ["What are the principles of ICH-GCP?", "What is informed consent and when must it be re-taken?"],
+    "GMP": ["What is a deviation and how do you handle it?", "Explain ALCOA+ in documentation."],
+    "Contract Drafting": ["What clauses must every service agreement have?", "How would you draft an indemnity clause in your client's favour?"],
+    "Legal Research": ["How do you find the latest position of law on an issue?", "How do you distinguish a precedent that goes against your client?"],
+    "Lesson Planning": ["How do you plan a lesson for a class with mixed abilities?", "How do you check whether students actually understood a topic?"],
+    "Classroom Management": ["How do you handle a disruptive student?", "How do you keep a large class engaged?"],
 }
 GENERIC_TECH = ["Explain the most complex technical problem you solved end to end.", "How do you write code that is easy for others to maintain?"]
+GENERIC_ROLE = ["Walk me through the hardest problem you solved in a project, internship or job.", "How do you make sure your work is accurate when deadlines are tight?"]
 BEHAVIOURAL = [
     ("Tell me about a time you missed a deadline. What did you do?", "Ownership and honesty under pressure"),
     ("Describe a conflict with a teammate and how you resolved it.", "Collaboration and maturity"),
@@ -71,21 +123,28 @@ def _fallback_prep(profile: dict, ats: dict) -> InterviewPrep:
             qs.append(InterviewQuestion(category="Technical", difficulty="Medium" if i == 0 else "Hard", question=q,
                                         why_asked=f"Validates the depth behind '{skill}' on your resume",
                                         answer_hint="Define the concept, give a real example from your project, mention a trade-off."))
-    for q in GENERIC_TECH[: max(0, 5 - len(qs))]:
+    tech = role_family(ats["target_role"]) in TECH_FAMILIES
+    for q in (GENERIC_TECH if tech else GENERIC_ROLE)[: max(0, 5 - len(qs))]:
         qs.append(InterviewQuestion(category="Technical", difficulty="Medium", question=q, why_asked="Problem-solving depth",
                                     answer_hint="Context, constraints, your approach, alternatives considered, result."))
     for b in (profile.get("project_bullets") or profile.get("experience_bullets") or [])[:3]:
         short = b if len(b) < 110 else b[:107] + "..."
-        qs.append(InterviewQuestion(category="Project", difficulty="Medium", question=f"You wrote: \"{short}\". Walk me through the architecture and your exact contribution.",
-                                    why_asked="Checks you actually built what you claim",
-                                    answer_hint="Problem, design choices and why, the hardest bug, measurable result, what you'd change at 10x scale."))
+        if tech:
+            q, hint = ("Walk me through the architecture and your exact contribution.",
+                       "Problem, design choices and why, the hardest bug, measurable result, what you'd change at 10x scale.")
+        else:
+            q, hint = ("Walk me through what you did, how you approached it and the result.",
+                       "The situation, your exact role, the steps you took and why, the result in numbers, what you'd do differently.")
+        qs.append(InterviewQuestion(category="Project", difficulty="Medium", question=f"You wrote: \"{short}\". {q}",
+                                    why_asked="Checks you actually did what you claim", answer_hint=hint))
     for q, why in BEHAVIOURAL[:2]:
         qs.append(InterviewQuestion(category="Behavioural", difficulty="Medium", question=q, why_asked=why,
                                     answer_hint="Use STAR: Situation, Task, Action (use 'I'), Result with a number + learning."))
     for q, why, hint in HR[:3]:
         qs.append(InterviewQuestion(category="HR", difficulty="Easy", question=q, why_asked=why, answer_hint=hint))
     gaps = ats["missing_keywords"][:3]
-    return InterviewPrep(focus_areas=(skills[:2] + gaps)[:5] or ["Core CS fundamentals", "Project deep-dive"], questions=qs)
+    default_focus = ["Core CS fundamentals", "Project deep-dive"] if tech else ["Core subject fundamentals", "Project deep-dive"]
+    return InterviewPrep(focus_areas=(skills[:2] + gaps)[:5] or default_focus, questions=qs)
 
 
 async def prep(profile: dict, ats: dict, job_description: str, context: str) -> tuple[dict, bool]:

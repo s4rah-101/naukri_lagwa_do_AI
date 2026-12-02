@@ -9,7 +9,7 @@ from app.database.mongodb import db, now_iso
 from app.models.user import AnswerRequest
 from app.routers.resume import read_resume
 from app.security import current_user
-from app.services.skills import ROLE_PROFILES
+from app.services.skills import ROLE_PROFILES, roles_by_family
 
 router = APIRouter(prefix="/api/candidate", tags=["candidate"])
 MAX_QUESTIONS = 6
@@ -21,6 +21,7 @@ async def meta():
         "personas": [{"id": k, "name": v["name"], "emoji": v["emoji"]} for k, v in PERSONAS.items()],
         "interviewers": [{"id": k, "name": v["name"], "emoji": v["emoji"]} for k, v in interview_agent.INTERVIEWERS.items()],
         "roles": list(ROLE_PROFILES),
+        "role_groups": [{"family": f, "roles": roles} for f, roles in roles_by_family().items()],
     }
 
 

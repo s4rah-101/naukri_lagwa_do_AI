@@ -202,5 +202,95 @@ class PersonaTest(unittest.TestCase):
         self.assertEqual(result["persona_test"]["kind"], "referral")
 
 
+ROLE_SAMPLES = {
+    "Mechanical Design Engineer": """Arjun Patil | arjun.patil@gmail.com | +91 98765 43210
+EDUCATION
+B.E. Mechanical Engineering, COEP Pune, 2024, CGPA 8.1
+SKILLS
+AutoCAD, SolidWorks, CATIA V5, ANSYS Workbench, GD&T, Engineering Drawing, MATLAB, MS Office
+PROJECTS
+Designed a lightweight brake lever in SolidWorks and validated it with FEA in ANSYS, cutting weight by 18%.
+Prepared manufacturing drawings with GD&T for a two-wheeler bracket during internship at Bajaj Auto.""",
+    "Civil / Site Engineer": """Sneha Reddy | sneha.reddy@gmail.com
+EDUCATION
+B.Tech Civil Engineering, JNTU Hyderabad, 2023
+SKILLS
+AutoCAD, STAAD Pro, ETABS, Quantity Estimation, BOQ, Surveying with Total Station, MS Project, Excel
+EXPERIENCE
+Site Engineer Trainee, L&T Construction: supervised RCC work for a G+12 tower, prepared bar bending schedule and daily progress reports.""",
+    "Accountant / Finance Executive": """Priya Sharma | priya.sharma@gmail.com | Jaipur
+EDUCATION
+B.Com, University of Rajasthan, 2024. CA Inter (Group 1 cleared)
+SKILLS
+Tally Prime, GST returns (GSTR-1, GSTR-3B), TDS, Bank Reconciliation, Accounts Payable, MS Excel
+EXPERIENCE
+Articleship at Mehta & Co. Chartered Accountants: handled bookkeeping and GST filing for 25 clients and assisted in statutory audit.""",
+    "Digital Marketing Executive": """Rohan Mehta | rohan.mehta@gmail.com
+EDUCATION
+BBA, Christ University, 2024
+SKILLS
+SEO, Google Ads, Meta Ads, Social Media Marketing, Google Analytics (GA4), Canva, Content Writing, Email Marketing (Mailchimp)
+EXPERIENCE
+Marketing Intern, a D2C skincare brand: ran Instagram campaigns that grew followers 40% and cut cost per lead by 25%.""",
+    "HR Executive / Recruiter": """Neha Gupta | neha.gupta@gmail.com
+EDUCATION
+MBA (HR), Symbiosis, 2024
+SKILLS
+Talent Acquisition, End-to-end recruitment, Employee Onboarding, Employee Engagement, Payroll processing, Keka HRMS, Labour Laws, MS Excel
+EXPERIENCE
+HR Intern, TeamLease: closed 30 positions in 2 months and cut time-to-hire by 20%.""",
+    "Electronics / Embedded Engineer": """Karthik S | karthik.s@gmail.com
+EDUCATION
+B.E. Electronics and Communication Engineering (ECE), PSG Tech, 2024
+SKILLS
+Languages: C, Embedded C, Python
+Microcontrollers (STM32, 8051), Arduino, PCB Design (KiCad), IoT, RTOS
+PROJECTS
+Built an IoT water-tank monitor on ESP32 with a custom PCB; reduced overflow wastage by 30% in a housing society.""",
+    "Clinical Research / Pharmacovigilance Associate": """Aisha Khan | aisha.khan@gmail.com
+EDUCATION
+B.Pharm, Jamia Hamdard, 2024
+SKILLS
+Pharmacovigilance, ICSR case processing, ICH-GCP, Clinical trials, Regulatory Affairs, Medical Writing, MS Office
+EXPERIENCE
+Intern, a CRO: processed 120 adverse event cases and drafted narratives within reporting timelines.""",
+    "Legal Associate": """Vikram Singh | vikram.singh@gmail.com
+EDUCATION
+BA LLB (Hons), National Law University Delhi, 2024
+SKILLS
+Legal Research (SCC Online, Manupatra), Contract Drafting, Corporate Law, Litigation, Compliance, Intellectual Property
+EXPERIENCE
+Intern, Khaitan & Co: drafted 15 commercial agreements and research memos on the Companies Act.""",
+    "Graduate / Management Trainee": """Amit Verma | amit.verma@gmail.com
+EDUCATION
+B.A. (Economics), Delhi University, 2024
+SKILLS
+Communication, MS Office, Excel, Teamwork, Problem Solving, Time Management
+ACTIVITIES
+Organised the college cultural fest with a team of 20 volunteers and 1,500 attendees.""",
+}
+
+
+class RoleDetectionTest(unittest.TestCase):
+    def test_detects_roles_beyond_computer_science(self):
+        for expected, text in ROLE_SAMPLES.items():
+            with self.subTest(expected=expected):
+                profile = parse_resume(text)
+                self.assertEqual(score_resume(text, profile)["target_role"], expected)
+
+    def test_cs_resume_still_gets_a_software_role(self):
+        self.assertIn(score_resume(FRESHER, parse_resume(FRESHER))["target_role"],
+                      {"Full Stack Developer", "Backend Developer", "Frontend Developer", "AI/ML Engineer"})
+
+    def test_non_tech_report_avoids_software_advice(self):
+        text = ROLE_SAMPLES["Civil / Site Engineer"]
+        result = run(text)
+        self.assertEqual(result["ats"]["target_role"], "Civil / Site Engineer")
+        advice = str(result["roadmap"]) + str(result["projects"])
+        for tech in ("Data Structures & Algorithms", "System Design", "CI/CD", "GitHub"):
+            self.assertNotIn(tech, advice)
+        self.assertNotIn("missing_github", [i["code"] for i in result["ats"]["issues"]])
+
+
 if __name__ == "__main__":
     unittest.main()

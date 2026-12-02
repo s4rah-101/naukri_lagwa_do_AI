@@ -34,11 +34,18 @@ export default function CandidateDashboard() {
   const [jd, setJd] = useState("");
   const [showJd, setShowJd] = useState(false);
   const [roles, setRoles] = useState([]);
+  const [roleGroups, setRoleGroups] = useState([]);
   const [history, setHistory] = useState(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    candidateApi.meta().then((m) => setRoles(m.roles)).catch(() => {});
+    candidateApi
+      .meta()
+      .then((m) => {
+        setRoles(m.roles);
+        setRoleGroups(m.role_groups || []);
+      })
+      .catch(() => {});
     candidateApi.list().then(setHistory).catch(() => setHistory([]));
   }, []);
 
@@ -75,11 +82,21 @@ export default function CandidateDashboard() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Input select label="Target role" value={targetRole} onChange={(e) => setTargetRole(e.target.value)} hint="Leave on auto-detect and the AI will infer it">
               <option value="">🤖 Auto-detect</option>
-              {roles.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
+              {roleGroups.length
+                ? roleGroups.map((g) => (
+                    <optgroup key={g.family} label={g.family}>
+                      {g.roles.map((r) => (
+                        <option key={r} value={r}>
+                          {r}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))
+                : roles.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
             </Input>
             <div className="flex items-end pb-6">
               <label className="flex cursor-pointer items-center gap-3 text-sm text-zinc-300">

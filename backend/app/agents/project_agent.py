@@ -12,7 +12,7 @@ from app.agents.llm import GUARDRAILS, get_llm, status
 from app.config import settings
 from app.models.resume import ProjectIdea, ProjectPlan
 from app.rag.retriever import cite, format_context, retrieve_knowledge
-from app.services.skills import ROLE_PROFILES, role_profile
+from app.services.skills import ROLE_PROFILES, TECH_FAMILIES, role_family, role_profile
 
 log = logging.getLogger(__name__)
 MAX_STEPS = 12  # LangGraph recursion limit for the ReAct loop (~5 tool calls)
@@ -89,7 +89,138 @@ CATALOGUE: list[dict] = [
      "skills": ["Product Management", "Figma", "Data Analysis", "Communication", "Agile"], "difficulty": "Beginner", "timeline": "2 weeks",
      "pitch": "Teardown of an Indian app and a PRD with Figma prototype for one new feature.",
      "features": ["User interviews (5+)", "Prioritised problem statement", "Figma clickable prototype", "Success metrics and rollout plan"]},
+    # Core engineering
+    {"title": "Design and Analysis of a Two-Wheeler Brake Lever", "roles": ["Mechanical Design Engineer"],
+     "skills": ["SolidWorks", "ANSYS", "FEA", "GD&T", "Engineering Drawing"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Model a brake lever, run stress analysis, and cut weight without losing strength.",
+     "features": ["3D model with full assembly", "FEA stress and deflection study", "Material comparison table", "Manufacturing drawing with GD&T", "Weight reduction reported in %"]},
+    {"title": "Low-cost Fixture for a Drilling Operation", "roles": ["Mechanical Design Engineer", "Production / Manufacturing Engineer"],
+     "skills": ["AutoCAD", "CATIA", "Manufacturing Processes", "Engineering Drawing"], "difficulty": "Beginner", "timeline": "2 weeks",
+     "pitch": "Design a jig/fixture for a common workshop job to cut setup time.",
+     "features": ["Problem study at a workshop or MSME", "2D drawings and 3D model", "Bill of materials and cost", "Setup time before vs after"]},
+    {"title": "Cycle-time Reduction Study on a Production Line", "roles": ["Production / Manufacturing Engineer", "Operations / Supply Chain Executive"],
+     "skills": ["Lean Manufacturing", "Six Sigma", "Root Cause Analysis", "Quality Control", "Excel"], "difficulty": "Intermediate", "timeline": "3-4 weeks",
+     "pitch": "Apply lean tools at a local plant or workshop to cut waste and defects.",
+     "features": ["Time study and value stream map", "Fishbone + Pareto of defects", "Kaizen proposals with cost", "Before/after cycle time and defect rate"]},
+    {"title": "Electrical Design of a Small Commercial Building", "roles": ["Electrical Engineer"],
+     "skills": ["Electrical Design", "AutoCAD", "Power Systems", "Renewable Energy"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Load calculation, cable sizing and single-line diagram, plus a rooftop solar option.",
+     "features": ["Load schedule and cable sizing sheet", "Single-line diagram in AutoCAD", "Lighting layout (DIALux)", "Rooftop solar sizing with payback period"]},
+    {"title": "PLC-based Conveyor Sorting Control", "roles": ["Electrical Engineer", "Electronics / Embedded Engineer"],
+     "skills": ["PLC", "SCADA", "Electrical Machines", "Circuit Design"], "difficulty": "Intermediate", "timeline": "2-3 weeks",
+     "pitch": "Ladder logic and an HMI that sort items on a conveyor by sensor input.",
+     "features": ["Ladder logic with interlocks", "HMI screens with alarms", "Simulation video", "Fault-handling write-up"]},
+    {"title": "IoT Water-tank Level Monitor for Housing Societies", "roles": ["Electronics / Embedded Engineer"],
+     "skills": ["Embedded C", "Microcontrollers", "IoT", "PCB Design", "Arduino"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Sensor node that reports tank levels to a phone and stops overflow.",
+     "features": ["Ultrasonic sensing on an ESP32/STM32", "Custom PCB in KiCad", "Low-power sleep mode", "Mobile alerts and usage chart"]},
+    {"title": "RTL Design and Verification of a UART", "roles": ["VLSI Design Engineer"],
+     "skills": ["Verilog", "SystemVerilog", "Digital Electronics", "FPGA", "Static Timing Analysis"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Design a UART in Verilog, verify it with a SystemVerilog testbench, and run it on an FPGA.",
+     "features": ["Synthesisable RTL", "Self-checking testbench with coverage", "Timing report", "FPGA demo"]},
+    {"title": "G+3 Residential Building: Design and Estimate", "roles": ["Civil / Site Engineer"],
+     "skills": ["STAAD Pro", "AutoCAD", "Structural Analysis", "Quantity Estimation", "Revit"], "difficulty": "Intermediate", "timeline": "4 weeks",
+     "pitch": "Plan, analyse and estimate a small residential building to IS codes.",
+     "features": ["Architectural plan in AutoCAD", "Structural analysis in STAAD Pro", "BOQ and rate analysis", "Construction schedule (MS Project/Primavera)"]},
+    {"title": "Process Simulation of an Ethanol Distillation Unit", "roles": ["Chemical / Process Engineer"],
+     "skills": ["Aspen Plus", "Process Engineering", "Unit Operations", "Process Safety"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Simulate and optimise a distillation column, with a basic HAZOP.",
+     "features": ["PFD and mass/energy balance", "Aspen simulation with sensitivity analysis", "Energy saving options", "Mini HAZOP worksheet"]},
+    # Business & finance
+    {"title": "Full Books and GST Returns for a Mock Small Business", "roles": ["Accountant / Finance Executive"],
+     "skills": ["Tally", "Accounting", "GST", "Bank Reconciliation", "Taxation"], "difficulty": "Beginner", "timeline": "2 weeks",
+     "pitch": "Record a quarter of transactions in TallyPrime and prepare GST returns and TDS workings.",
+     "features": ["Ledgers and vouchers for 3 months", "Bank reconciliation statement", "GSTR-1 / GSTR-3B workings", "Final accounts with notes"]},
+    {"title": "Financial Model and Valuation of a Listed Indian Company", "roles": ["Financial Analyst"],
+     "skills": ["Financial Modeling", "Valuation", "Financial Analysis", "Excel", "Equity Research"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Three-statement model and DCF for a Nifty company, with a buy/hold/sell note.",
+     "features": ["3-statement model from annual reports", "DCF and comparable valuation", "Sensitivity table", "Two-page research note"]},
+    {"title": "Process Improvement Case Study for a Local Business", "roles": ["Business Analyst", "Project Coordinator / Manager"],
+     "skills": ["Business Analysis", "Requirement Gathering", "Stakeholder Management", "Power BI", "SQL"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Map a real business process, find the bottleneck and propose a fix with a dashboard.",
+     "features": ["Stakeholder interviews", "As-is / to-be process maps", "BRD with user stories", "KPI dashboard and expected impact"]},
+    {"title": "Plan and Track a College Fest as a Project", "roles": ["Project Coordinator / Manager"],
+     "skills": ["Project Management", "MS Project", "Risk Management", "Stakeholder Management"], "difficulty": "Beginner", "timeline": "2 weeks",
+     "pitch": "Run a real event with a project plan, budget, risk log and status reports.",
+     "features": ["Work breakdown and Gantt chart", "Budget vs actual", "Risk register", "Post-event report with numbers"]},
+    # Marketing & sales
+    {"title": "Grow a Local Business's Instagram and Google Presence", "roles": ["Digital Marketing Executive", "Brand / Marketing Manager"],
+     "skills": ["Social Media Marketing", "SEO", "Google Analytics", "Performance Marketing", "Canva"], "difficulty": "Beginner", "timeline": "4 weeks",
+     "pitch": "Take a café, coaching centre or shop online and grow enquiries with a small budget.",
+     "features": ["Google Business Profile + local SEO", "30-day content calendar", "₹2-5k ad test with results", "Report on reach, CTR and leads"]},
+    {"title": "SEO Blog Series on a Niche Topic", "roles": ["Content Writer", "Digital Marketing Executive"],
+     "skills": ["Content Writing", "SEO", "Copywriting", "WordPress", "Editing & Proofreading"], "difficulty": "Beginner", "timeline": "3-4 weeks",
+     "pitch": "Publish 8 keyword-researched articles and track their rankings and traffic.",
+     "features": ["Keyword research sheet", "8 published articles", "On-page SEO checklist", "Traffic and ranking report"]},
+    {"title": "Go-to-market Plan for a New D2C Product", "roles": ["Brand / Marketing Manager", "Sales / Business Development Executive"],
+     "skills": ["Marketing Strategy", "Market Research", "Brand Management", "PowerPoint"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Research a category and pitch a launch plan with positioning, channels and budget.",
+     "features": ["Survey of 50+ target customers", "Competitor and pricing map", "Positioning and channel plan", "Pitch deck with budget and KPIs"]},
+    {"title": "B2B Lead Generation Sprint for a Startup", "roles": ["Sales / Business Development Executive"],
+     "skills": ["Lead Generation", "CRM", "B2B Sales", "Negotiation", "Client Relationship Management"], "difficulty": "Beginner", "timeline": "2-3 weeks",
+     "pitch": "Build a qualified pipeline for a startup or local business and book meetings.",
+     "features": ["Ideal customer profile", "100+ leads in a CRM", "Outreach scripts and follow-ups", "Conversion funnel with numbers"]},
+    # People & operations
+    {"title": "Campus Hiring Drive Coordination", "roles": ["HR Executive / Recruiter"],
+     "skills": ["Recruitment", "Onboarding", "Employee Engagement", "Excel", "HRMS"], "difficulty": "Beginner", "timeline": "2-3 weeks",
+     "pitch": "Run hiring for a college club, NGO or startup from job post to onboarding.",
+     "features": ["Job description and screening rubric", "Candidate tracker with stages", "Interview scheduling", "Time-to-hire and offer-acceptance report"]},
+    {"title": "Inventory Optimisation for a Local Store or Warehouse", "roles": ["Operations / Supply Chain Executive"],
+     "skills": ["Inventory Management", "Supply Chain Management", "Procurement", "Excel", "Data Analysis"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Use sales data to set reorder levels and cut stock-outs and dead stock.",
+     "features": ["ABC analysis", "Reorder point and safety stock", "Supplier comparison", "Stock-out and holding cost before/after"]},
+    {"title": "Customer Support Playbook and FAQ Bot Script", "roles": ["Customer Support / Success Executive"],
+     "skills": ["Customer Service", "Ticketing Tools", "CRM", "Communication"], "difficulty": "Beginner", "timeline": "2 weeks",
+     "pitch": "Analyse common queries for a local business and write a support playbook.",
+     "features": ["Top-20 query analysis", "Response templates", "Escalation matrix", "Target resolution times"]},
+    # Design & creative
+    {"title": "Brand Identity for a Local Business", "roles": ["Graphic Designer"],
+     "skills": ["Adobe Illustrator", "Adobe Photoshop", "Typography", "Graphic Design", "Brand Management"], "difficulty": "Beginner", "timeline": "2-3 weeks",
+     "pitch": "Logo, colours, type and social templates for a real small business.",
+     "features": ["Mood board and sketches", "Logo with usage rules", "Brand guide PDF", "Social media templates"]},
+    {"title": "UX Case Study: Redesign a Government Service Flow", "roles": ["UI/UX Designer"],
+     "skills": ["Figma", "User Research", "Wireframing & Prototyping", "UI Design", "Design Systems"], "difficulty": "Intermediate", "timeline": "3-4 weeks",
+     "pitch": "Research and redesign a confusing flow (e.g. a booking or certificate request).",
+     "features": ["5+ user interviews", "Journey map and pain points", "Wireframes to hi-fi prototype", "Usability test results"]},
+    {"title": "Short-form Video Series for a Brand", "roles": ["Video Editor / Motion Designer", "Digital Marketing Executive"],
+     "skills": ["Video Editing", "Motion Graphics", "Social Media Marketing"], "difficulty": "Beginner", "timeline": "2-3 weeks",
+     "pitch": "Script, shoot and edit 6 reels for a local brand and track engagement.",
+     "features": ["Scripts and storyboards", "6 edited reels with captions", "Motion graphics intro", "Views and engagement report"]},
+    # Healthcare, legal, education
+    {"title": "Pharmacovigilance Case Processing Portfolio", "roles": ["Clinical Research / Pharmacovigilance Associate"],
+     "skills": ["Pharmacovigilance", "Good Clinical Practice", "Medical Writing", "Regulatory Affairs"], "difficulty": "Beginner", "timeline": "2-3 weeks",
+     "pitch": "Process mock adverse-event cases and write narratives to industry format.",
+     "features": ["ICH-GCP certificate", "5 mock ICSR cases with MedDRA coding", "Case narratives", "Summary of reporting timelines"]},
+    {"title": "Analytical Method Validation Report", "roles": ["Pharma QA / QC Executive"],
+     "skills": ["HPLC", "GMP", "SOP Documentation", "Quality Control"], "difficulty": "Intermediate", "timeline": "3 weeks",
+     "pitch": "Validate an assay method per ICH Q2 during training or in a college lab.",
+     "features": ["Validation protocol", "Accuracy, precision and linearity data", "SOP draft", "Deviation and CAPA example"]},
+    {"title": "Contract Drafting and Research Portfolio", "roles": ["Legal Associate"],
+     "skills": ["Contract Drafting", "Legal Research", "Corporate Law", "Compliance"], "difficulty": "Beginner", "timeline": "3 weeks",
+     "pitch": "Draft common agreements and a research memo on a current corporate-law issue.",
+     "features": ["NDA, service agreement and employment contract", "Research memo with case law", "Compliance checklist for a startup", "Published blog article"]},
+    {"title": "Activity-based Unit Plan with Assessments", "roles": ["Teacher / Educator"],
+     "skills": ["Lesson Planning", "Curriculum Development", "Assessment Design", "EdTech Tools"], "difficulty": "Beginner", "timeline": "2 weeks",
+     "pitch": "Design and teach a 2-week unit with activities and measure learning gains.",
+     "features": ["Lesson plans with outcomes", "Worksheets and activities", "Pre/post test", "Recorded demo lesson"]},
+    # General
+    {"title": "Excel Dashboard for a College Club or Local Shop", "roles": ["Graduate / Management Trainee", "Customer Support / Success Executive"],
+     "skills": ["Excel", "Data Analysis", "PowerPoint", "Communication"], "difficulty": "Beginner", "timeline": "1-2 weeks",
+     "pitch": "Track sales, attendance or expenses and present three insights.",
+     "features": ["Clean data table", "Pivot tables and charts", "One-page dashboard", "Five-slide presentation of findings"]},
+    {"title": "Organise a Community or Campus Event End to End", "roles": ["Graduate / Management Trainee", "Project Coordinator / Manager"],
+     "skills": ["Project Management", "Leadership", "Teamwork", "Time Management"], "difficulty": "Beginner", "timeline": "2-3 weeks",
+     "pitch": "Lead a team to plan and run an event, and report the results.",
+     "features": ["Plan with owners and deadlines", "Budget and sponsorship", "Promotion plan", "Report with turnout and feedback"]},
 ]
+
+PORTFOLIO_TIPS = {
+    "Software": "Deploy each project, add a README with a screenshot, architecture diagram and one metric, and pin it on GitHub.",
+    "Data & AI": "Publish each project on GitHub or Kaggle with a clear README: question, data, approach, result and one chart.",
+    "Core Engineering": "Write a 1-2 page report for each project with drawings, calculations and photos, and bring it to interviews.",
+    "Design & Creative": "Show each project as a case study on Behance, Dribbble or your own site: the process, not just the final screens.",
+    "Marketing & Sales": "Keep screenshots of real results (reach, CTR, leads, revenue) in a simple portfolio you can link from your resume.",
+}
 
 
 def _norm(skills) -> set[str]:
@@ -102,7 +233,9 @@ def catalogue_matches(gaps: list[str], role: str, have: list[str], k: int = 4) -
     On-role projects win; off-role ones only top the list up to two ideas for roles with a small catalogue.
     """
     uncovered, have_l = _norm(gaps), _norm(have)
-    pool = list(CATALOGUE)
+    family = role_family(role) if role in ROLE_PROFILES else None
+    # off-role ideas must come from the same job family (no web apps for a civil engineer)
+    pool = [p for p in CATALOGUE if family is None or role in p["roles"] or any(role_family(r) == family for r in p["roles"])]
     chosen: list[dict] = []
     gain = lambda p: len(_norm(p["skills"]) & uncovered)
     while pool and len(chosen) < k:
@@ -122,16 +255,17 @@ def _idea(p: dict, gaps: list[str], role: str) -> ProjectIdea:
         title=p["title"], pitch=p["pitch"], difficulty=p["difficulty"], timeline=p["timeline"],
         skills_demonstrated=p["skills"], features=p["features"],
         why_it_helps=(f"Proves {', '.join(closes)} for the {role} role, which your resume does not show yet."
-                      if closes else f"Shows end-to-end ownership on the core {role} stack."),
-        resume_bullet=f"Built {p['title'].lower()} using {', '.join(p['skills'][:3])}, serving [N] users and "
-                      f"improving [metric] by [X]%.",
+                      if closes else f"Shows end-to-end ownership of the core {role} skills."),
+        resume_bullet=(f"Built {p['title'].lower()} using {', '.join(p['skills'][:3])}, serving [N] users and improving [metric] by [X]%."
+                       if role_family(role) in TECH_FAMILIES else
+                       f"Delivered {p['title'].lower()} using {', '.join(p['skills'][:3])}, achieving [measurable result, e.g. X% faster, ₹Y saved]."),
     )
 
 
 def _fallback(gaps: list[str], role: str, have: list[str]) -> ProjectPlan:
     return ProjectPlan(
         projects=[_idea(p, gaps, role) for p in catalogue_matches(gaps, role, have)],
-        portfolio_tip="Deploy each project, add a README with a screenshot, architecture diagram and one metric, and pin it on GitHub.",
+        portfolio_tip=PORTFOLIO_TIPS.get(role_family(role), "Write a short case study for each project with your role and one measurable result, and link it from your resume."),
     )
 
 
