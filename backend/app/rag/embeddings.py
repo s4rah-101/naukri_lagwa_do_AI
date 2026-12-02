@@ -54,9 +54,7 @@ class Embedder:
 
     def _load_onnx(self):
         try:
-            from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
-
-            fn = ONNXMiniLM_L6_V2()
+            fn = _lean_onnx_minilm()
             fn(["warm up"])  # downloads the model on first run, so failures surface here
             self._onnx = fn
             self.backend = "all-MiniLM-L6-v2 (onnx)"
@@ -72,6 +70,41 @@ class Embedder:
         if self._onnx:
             return np.asarray(self._onnx(texts), dtype=np.float32)
         return self._hasher.transform(texts).toarray().astype(np.float32)
+
+
+ONNX_BATCH = 4
+
+
+def _lean_onnx_minilm():
+    """ChromaDB's ONNX MiniLM, tuned for a 512 MB instance.
+
+    By default it pads every text to 256 tokens, runs 32 at a time and lets ONNX
+    Runtime's memory arena keep the peak allocated, which overflows the free plan.
+    Here the session has no arena, one thread, and texts go through in small batches.
+    """
+    from functools import cached_property
+
+    from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+
+    class LeanONNXMiniLM(ONNXMiniLM_L6_V2):
+        @cached_property
+        def model(self):
+            import os
+
+            so = self.ort.SessionOptions()
+            so.log_severity_level = 3
+            so.enable_cpu_mem_arena = False
+            so.enable_mem_pattern = False
+            so.intra_op_num_threads = 1
+            so.inter_op_num_threads = 1
+            so.graph_optimization_level = self.ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+            path = os.path.join(self.DOWNLOAD_PATH, self.EXTRACTED_FOLDER_NAME, "model.onnx")
+            return self.ort.InferenceSession(path, sess_options=so, providers=["CPUExecutionProvider"])
+
+        def _forward(self, documents, batch_size: int = ONNX_BATCH):
+            return super()._forward(documents, batch_size=min(batch_size, ONNX_BATCH))
+
+    return LeanONNXMiniLM()
 
 
 embedder = Embedder()
